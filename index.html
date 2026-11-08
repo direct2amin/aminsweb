@@ -374,6 +374,105 @@
 				text-overflow: ellipsis;
 				color: rgba(255, 255, 255, 0.9);
 			}
+			/* Hifzul Quran Mobile Gallery & Mockup Frame */
+			.hifz-gallery-wrapper {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				background: radial-gradient(circle at 50% 30%, rgba(142, 190, 63, 0.12) 0%, rgba(10, 35, 18, 0.75) 80%);
+				border: 1px solid rgba(255, 255, 255, 0.22);
+				border-radius: 8px;
+				padding: 1.5rem 1rem 1.25rem 1rem;
+				margin: 1.75rem 0;
+				box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+			}
+			.hifz-phone-mockup {
+				width: 250px;
+				height: 520px;
+				background: #111827;
+				border-radius: 38px;
+				padding: 8px;
+				box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(255, 255, 255, 0.15);
+				position: relative;
+				margin: 0 auto 1.25rem auto;
+			}
+			.hifz-phone-mockup::before {
+				content: '';
+				position: absolute;
+				top: 13px;
+				left: 50%;
+				transform: translateX(-50%);
+				width: 55px;
+				height: 4px;
+				background: rgba(255, 255, 255, 0.25);
+				border-radius: 3px;
+				z-index: 5;
+			}
+			.hifz-phone-screen {
+				width: 100%;
+				height: 100%;
+				border-radius: 30px;
+				overflow: hidden;
+				background: #000;
+				position: relative;
+			}
+			.hifz-phone-screen img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				display: block;
+				transition: opacity 0.2s ease-in-out;
+			}
+			.hifz-caption-bar {
+				width: 100%;
+				max-width: 580px;
+				padding: 0.65rem 1rem;
+				background: rgba(10, 35, 18, 0.95);
+				border: 1px solid rgba(255, 255, 255, 0.18);
+				border-radius: 6px;
+				font-size: 0.82rem;
+				color: #d6f59c;
+				display: flex;
+				align-items: center;
+				gap: 0.5rem;
+				margin-bottom: 0.85rem;
+			}
+			.hifz-gallery-thumbs {
+				width: 100%;
+				max-width: 580px;
+				display: grid;
+				grid-template-columns: repeat(6, 1fr);
+				gap: 0.5rem;
+			}
+			@media screen and (max-width: 640px) {
+				.hifz-phone-mockup {
+					width: 210px;
+					height: 440px;
+					border-radius: 32px;
+					padding: 6px;
+				}
+				.hifz-phone-screen {
+					border-radius: 26px;
+				}
+				.hifz-gallery-thumbs {
+					grid-template-columns: repeat(3, 1fr);
+				}
+			}
+			@media screen and (max-width: 440px) {
+				.hifz-phone-mockup {
+					width: 180px;
+					height: 380px;
+					border-radius: 28px;
+					padding: 5px;
+				}
+				.hifz-phone-screen {
+					border-radius: 23px;
+				}
+				.hifz-gallery-thumbs {
+					grid-template-columns: repeat(2, 1fr);
+				}
+			}
+
 
 			/* Features Grid */
 			.feature-grid {
@@ -1163,16 +1262,20 @@
 											<span data-i18n="showcase_tab_1">1. Bangla Proofreader</span>
 										</button>
 										<button type="button" class="showcase-tab" onclick="goToShowcaseSlide(1)">
-											<i class="icon fa-file-code-o"></i>
-											<span data-i18n="showcase_tab_2">2. PDFCreator.jsx</span>
+											<i class="icon fa-mobile"></i>
+											<span data-i18n="showcase_tab_2">2. Hifzul Quran App</span>
 										</button>
 										<button type="button" class="showcase-tab" onclick="goToShowcaseSlide(2)">
-											<i class="icon fa-font"></i>
-											<span data-i18n="showcase_tab_3">3. Bornomala Trio Font</span>
+											<i class="icon fa-file-code-o"></i>
+											<span data-i18n="showcase_tab_3">3. PDFCreator.jsx</span>
 										</button>
 										<button type="button" class="showcase-tab" onclick="goToShowcaseSlide(3)">
+											<i class="icon fa-font"></i>
+											<span data-i18n="showcase_tab_4">4. Bornomala Trio Font</span>
+										</button>
+										<button type="button" class="showcase-tab" onclick="goToShowcaseSlide(4)">
 											<i class="icon fa-cubes"></i>
-											<span data-i18n="showcase_tab_4">4. More Tools & Scripts</span>
+											<span data-i18n="showcase_tab_5">5. More Tools & Scripts</span>
 										</button>
 									</div>
 
@@ -1180,7 +1283,7 @@
 										<button type="button" class="slider-arrow-btn" onclick="prevShowcaseSlide()" title="Previous Project" aria-label="Previous Project">
 											<i class="icon fa-chevron-left"></i>
 										</button>
-										<span class="slide-indicator" id="showcase-slide-indicator">01 / 04</span>
+										<span class="slide-indicator" id="showcase-slide-indicator">01 / 05</span>
 										<button type="button" class="slider-arrow-btn" onclick="nextShowcaseSlide()" title="Next Project" aria-label="Next Project">
 											<i class="icon fa-chevron-right"></i>
 										</button>
@@ -1290,15 +1393,130 @@
 
 										<!-- Slide Footer Navigation -->
 										<div class="slide-footer-nav">
-											<span class="slide-counter-badge" data-i18n="slide_badge_1">Project 1 of 4</span>
+											<span class="slide-counter-badge" data-i18n="slide_badge_1">Project 1 of 5</span>
+											<button type="button" class="button primary small icon fa-arrow-right" onclick="nextShowcaseSlide()">
+												<span data-i18n="showcase_next_hq_btn">Next: Hifzul Quran App</span>
+											</button>
+										</div>
+									</div>
+
+																		<!-- Slide 2: Hifzul Quran (Android Mobile App) -->
+									<div class="showcase-slide" id="slide-1" data-slide-index="1">
+										<div class="showcase-card">
+											<div class="showcase-badges">
+												<span class="badge-pill" data-i18n="hq_badge_app">Android App</span>
+												<span class="badge-pill version" data-i18n="hq_badge_version">v1.0.0</span>
+												<span class="badge-pill" data-i18n="hq_badge_offline">100% Offline</span>
+												<span class="badge-pill" data-i18n="hq_badge_adfree">Ad-Free</span>
+												<span class="badge-pill">Free & Open Source</span>
+											</div>
+
+											<h3 class="project-title" data-i18n="hq_title">হিফজুল কুরআন (Hifzul Quran) — ১৫ লাইনের নূরানী মুসহাফ ও হিফজ ট্র্যাকার</h3>
+											<p class="project-subtitle" data-i18n="hq_subtitle">হাফেজ ও তিলাওয়াতকারীদের জন্য ১০০% বিজ্ঞাপনমুক্ত, সম্পূর্ণ অফলাইন ১৫ লাইনের নূরানী মুসহাফ, খতম প্ল্যানার, স্ট্রিক রিমাইন্ডার ও গুগল ড্রাইভ ক্লাউড ব্যাকআপ সুবিশাল এন্ড্রয়েড অ্যাপ।</p>
+
+											<!-- Phone Mockup Gallery -->
+											<div class="hifz-gallery-wrapper">
+												<div class="hifz-phone-mockup">
+													<div class="hifz-phone-screen">
+														<img id="hq-main-image" src="images/hifzulquran/3_quran_screen.png" alt="Hifzul Quran App Screenshot" />
+													</div>
+												</div>
+
+												<div class="hifz-caption-bar">
+													<i class="icon fa-mobile"></i>
+													<span id="hq-image-caption" data-i18n="hq_caption_quran">১৫ লাইনের ঐতিহ্যবাহী নূরানী মুসহাফ ও ৩ডি শেডিং: বাস্তব বইয়ের খাঁজের সূক্ষ্ম গ্রেডিয়েন্ট শেড যা ডান বা বাম পৃষ্ঠা চিনতে সহায়তা করে</span>
+												</div>
+
+												<div class="hifz-gallery-thumbs">
+													<div class="thumb-item active" onclick="switchHifzImage('images/hifzulquran/3_quran_screen.png', 'hq_caption_quran', this)">
+														<img src="images/hifzulquran/3_quran_screen.png" alt="Nurani Mushaf" />
+														<span class="thumb-title" data-i18n="hq_thumb_quran">নূরানী মুসহাফ</span>
+													</div>
+													<div class="thumb-item" onclick="switchHifzImage('images/hifzulquran/1_home_screen.png', 'hq_caption_home', this)">
+														<img src="images/hifzulquran/1_home_screen.png" alt="Home Screen" />
+														<span class="thumb-title" data-i18n="hq_thumb_home">হোম স্ক্রিন</span>
+													</div>
+													<div class="thumb-item" onclick="switchHifzImage('images/hifzulquran/2_goal_screen.png', 'hq_caption_goal', this)">
+														<img src="images/hifzulquran/2_goal_screen.png" alt="Goal Screen" />
+														<span class="thumb-title" data-i18n="hq_thumb_goal">খতম লক্ষ্য</span>
+													</div>
+													<div class="thumb-item" onclick="switchHifzImage('images/hifzulquran/4_stats_screen.png', 'hq_caption_stats', this)">
+														<img src="images/hifzulquran/4_stats_screen.png" alt="Stats Screen" />
+														<span class="thumb-title" data-i18n="hq_thumb_stats">পরিসংখ্যান</span>
+													</div>
+													<div class="thumb-item" onclick="switchHifzImage('images/hifzulquran/5_settings_screen.png', 'hq_caption_settings', this)">
+														<img src="images/hifzulquran/5_settings_screen.png" alt="Settings Screen" />
+														<span class="thumb-title" data-i18n="hq_thumb_settings">ক্লাউড ব্যাকআপ</span>
+													</div>
+													<div class="thumb-item" onclick="switchHifzImage('images/hifzulquran/extra_para_selector.png', 'hq_caption_para', this)">
+														<img src="images/hifzulquran/extra_para_selector.png" alt="Para Selector" />
+														<span class="thumb-title" data-i18n="hq_thumb_para">পারা সিলেক্টর</span>
+													</div>
+												</div>
+											</div>
+
+											<!-- Action Buttons -->
+											<div class="showcase-actions">
+												<a href="https://github.com/direct2amin/hifzulquran/releases/latest/download/HifzulQuran.apk" class="button primary icon fa-download" target="_blank" rel="noopener noreferrer" data-i18n="hq_btn_download">Download APK (127 MB)</a>
+												<a href="https://direct2amin.github.io/hifzulquran/index.html" class="button secondary icon fa-globe" target="_blank" rel="noopener noreferrer" data-i18n="hq_btn_website">Visit App Website</a>
+												<a href="https://github.com/direct2amin/hifzulquran" class="button secondary icon fa-github" target="_blank" rel="noopener noreferrer" data-i18n="hq_btn_github">View on GitHub</a>
+											</div>
+
+											<!-- Key Features Grid -->
+											<div class="feature-grid">
+												<div class="feature-item">
+													<h4><i class="icon fa-book"></i> <span data-i18n="hq_feat1_title">১৫ লাইনের নূরানী মুসহাফ ও ৩ডি শেডিং</span></h4>
+													<p data-i18n="hq_feat1_desc">উপমহাদেশের হাফেজদের চেনা ও অভ্যস্ত ১৫ লাইনের নূরানী পাতা। বাস্তব বইয়ের খাঁজের সূক্ষ্ম গ্রেডিয়েন্ট শেড দেখে বোঝা যায় পৃষ্ঠাটি ডান নাকি বাম পাশের।</p>
+												</div>
+												<div class="feature-item">
+													<h4><i class="icon fa-shield"></i> <span data-i18n="hq_feat2_title">১০০% বিজ্ঞাপনমুক্ত ও পবিত্র</span></h4>
+													<p data-i18n="hq_feat2_desc">অ্যাপে কোনো কমার্শিয়াল ব্যানার, পপ-আপ বা ভিডিও বিজ্ঞাপন নেই। তিলাওয়াত ও যিকিরে সম্পূর্ণ মনোযোগ বজায় থাকে।</p>
+												</div>
+												<div class="feature-item">
+													<h4><i class="icon fa-bolt"></i> <span data-i18n="hq_feat3_title">সম্পূর্ণ অফলাইন সুবিধা</span></h4>
+													<p data-i18n="hq_feat3_desc">একবার ইনস্টল করলেই সব পাতা ও ফিচার মোবাইলের ভেতর সংরক্ষিত থাকে। কোনো ইন্টারনেট ডাটা প্যাক ছাড়াই পড়া যায়।</p>
+												</div>
+												<div class="feature-item">
+													<h4><i class="icon fa-cloud-upload"></i> <span data-i18n="hq_feat4_title">গুগল ড্রাইভে অটো ক্লাউড ব্যাকআপ</span></h4>
+													<p data-i18n="hq_feat4_desc">কোনো থার্ড-পার্টি সার্ভার নয়; এক ক্লিকে সম্পূর্ণ তিলাওয়াত হিসেব আপনার নিজস্ব গুগল ড্রাইভে সংরক্ষণ ও নতুন ফোনে রিস্টোর করুন।</p>
+												</div>
+												<div class="feature-item">
+													<h4><i class="icon fa-calendar-check-o"></i> <span data-i18n="hq_feat5_title">খতম প্ল্যানার ও স্ট্রিক রিমাইন্ডার</span></h4>
+													<p data-i18n="hq_feat5_desc">১ মাস, ২ মাস বা কাস্টম দিনে খতম করার দৈনিক পৃষ্ঠা হিসাব। মাগরিবের পর সন্ধ্যার স্ট্রিক রিমাইন্ডার যাতে আমল সচল থাকে।</p>
+												</div>
+												<div class="feature-item">
+													<h4><i class="icon fa-microphone"></i> <span data-i18n="hq_feat6_title">ভয়েস সার্চ ও তাৎক্ষণিক নেভিগেশন</span></h4>
+													<p data-i18n="hq_feat6_desc">মুখে যেকোনো আয়াত বা সূরার নাম বললেই দ্রুত সেই পৃষ্ঠায় চলে যাওয়ার সুবিধা এবং ৩০ পারার সরাসরি ড্রপডাউন সিলেক্টর।</p>
+												</div>
+											</div>
+
+											<!-- Tech Stack Tags -->
+											<div class="tech-stack-row">
+												<span class="tech-stack-title" data-i18n="tech_stack_label">Built With:</span>
+												<span class="tech-tag">Android</span>
+												<span class="tech-tag">Java / Kotlin</span>
+												<span class="tech-tag">SQLite / Room DB</span>
+												<span class="tech-tag">Google Drive REST API</span>
+												<span class="tech-tag">Offline Mushaf Engine</span>
+												<span class="tech-tag">Material Design 3</span>
+												<span class="tech-tag">MIT License</span>
+											</div>
+										</div>
+
+										<!-- Slide Footer Navigation -->
+										<div class="slide-footer-nav">
+											<button type="button" class="button secondary small icon fa-arrow-left" onclick="prevShowcaseSlide()">
+												<span data-i18n="showcase_prev_btn">Previous Project</span>
+											</button>
+											<span class="slide-counter-badge" data-i18n="slide_badge_2">Project 2 of 5</span>
 											<button type="button" class="button primary small icon fa-arrow-right" onclick="nextShowcaseSlide()">
 												<span data-i18n="showcase_next_btn">Next Project: PDFCreator.jsx</span>
 											</button>
 										</div>
 									</div>
 
-									<!-- Slide 2: PDFCreator.jsx -->
-									<div class="showcase-slide" id="slide-1" data-slide-index="1">
+<!-- Slide 3: PDFCreator.jsx -->
+									<div class="showcase-slide" id="slide-2" data-slide-index="2">
 										<div class="showcase-card">
 											<div class="showcase-badges">
 												<span class="badge-pill script" data-i18n="pdfc_badge_type">Illustrator Script</span>
@@ -1365,15 +1583,15 @@
 											<button type="button" class="button secondary small icon fa-arrow-left" onclick="prevShowcaseSlide()">
 												<span data-i18n="showcase_prev_btn">Previous Project</span>
 											</button>
-											<span class="slide-counter-badge" data-i18n="slide_badge_2">Project 2 of 4</span>
+											<span class="slide-counter-badge" data-i18n="slide_badge_3">Project 3 of 5</span>
 											<button type="button" class="button primary small icon fa-arrow-right" onclick="nextShowcaseSlide()">
 												<span data-i18n="showcase_next_font_btn">Next: Bornomala Trio Font</span>
 											</button>
 										</div>
 									</div>
 
-									<!-- Slide 3: Bornomala Trio Multilingual Font -->
-									<div class="showcase-slide" id="slide-2" data-slide-index="2">
+									<!-- Slide 4: Bornomala Trio Multilingual Font -->
+									<div class="showcase-slide" id="slide-3" data-slide-index="3">
 										<div class="showcase-card">
 											<div class="showcase-badges">
 												<span class="badge-pill script" data-i18n="btf_badge_type">Custom Multilingual Font</span>
@@ -1471,15 +1689,15 @@
 											<button type="button" class="button secondary small icon fa-arrow-left" onclick="prevShowcaseSlide()">
 												<span data-i18n="showcase_prev_btn">Previous Project</span>
 											</button>
-											<span class="slide-counter-badge" data-i18n="slide_badge_3">Project 3 of 4</span>
+											<span class="slide-counter-badge" data-i18n="slide_badge_4">Project 4 of 5</span>
 											<button type="button" class="button primary small icon fa-arrow-right" onclick="nextShowcaseSlide()">
 												<span data-i18n="showcase_next_tools_btn">Next: Upcoming Tools</span>
 											</button>
 										</div>
 									</div>
 
-									<!-- Slide 4: Coming Soon & More Tools -->
-									<div class="showcase-slide" id="slide-3" data-slide-index="3">
+									<!-- Slide 5: Coming Soon & More Tools -->
+									<div class="showcase-slide" id="slide-4" data-slide-index="4">
 										<div class="showcase-card">
 											<div class="showcase-badges">
 												<span class="badge-pill script" data-i18n="showcase_badge_pipeline">In Development</span>
@@ -1513,7 +1731,7 @@
 											<button type="button" class="button secondary small icon fa-arrow-left" onclick="prevShowcaseSlide()">
 												<span data-i18n="showcase_prev_btn">Previous Project</span>
 											</button>
-											<span class="slide-counter-badge" data-i18n="slide_badge_4">Project 4 of 4</span>
+											<span class="slide-counter-badge" data-i18n="slide_badge_5">Project 5 of 5</span>
 											<button type="button" class="button secondary small icon fa-refresh" onclick="goToShowcaseSlide(0)">
 												<span data-i18n="showcase_first_btn">First Project</span>
 											</button>
@@ -1634,440 +1852,571 @@
 						}
 					}
 				}
+
+				function switchHifzImage(src, captionKey, thumbElement) {
+					const mainImg = document.getElementById('hq-main-image');
+					const captionEl = document.getElementById('hq-image-caption');
+					if (!mainImg) return;
+
+					mainImg.style.opacity = '0.25';
+					setTimeout(() => {
+						mainImg.src = src;
+						mainImg.style.opacity = '1';
+					}, 150);
+
+					document.querySelectorAll('.hifz-gallery-thumbs .thumb-item').forEach(t => t.classList.remove('active'));
+					if (thumbElement) thumbElement.classList.add('active');
+
+					if (captionEl && captionKey) {
+						captionEl.setAttribute('data-i18n', captionKey);
+						const currentLang = localStorage.getItem('preferred_lang') || 'en';
+						if (translations[currentLang] && translations[currentLang][captionKey]) {
+							captionEl.innerHTML = translations[currentLang][captionKey];
+						}
+					}
+				}
 			</script>
 
 			<!-- Instant Multi-Language Translation & Home Navigation Script -->
 			<script>
 				const translations = {
-     "en": {
-          "header_sub": "Graphic Designer &bull; Automation Lover &bull; Tech Enthusiast &bull; Problem Solver<br>Blending purposeful visual design with smart workflow automation, creative thinking & practical technology.",
-          "nav_intro": "Intro",
-          "nav_work": "Showcase",
-          "nav_about": "About",
-          "nav_contact": "Contact",
-          "intro_title": "Intro",
-          "intro_text": "Assalamu Alaikum, I’m Amin—a graphic designer with a curiosity for technology and a passion for practical problem-solving. I enjoy turning creative ideas into meaningful designs, exploring useful tools, and automating repetitive tasks to make work simpler and more efficient. Welcome to my creative and technical space.",
-          "intro_pillars_heading": "<i class=\"icon fa-user-circle-o\"></i> My Dimensions & Core Focus",
-          "pillar_gd_title": "Graphic Designer",
-          "pillar_gd_desc": "Crafting purposeful visual identities, refined typography, and clean layouts built on balance, minimalism, and thoughtful aesthetics.",
-          "pillar_auto_title": "Automation Lover",
-          "pillar_auto_desc": "Passionate about automating repetitive tasks in any workflow. Building custom scripts and tools to eliminate mechanical grind and save valuable time.",
-          "pillar_tech_title": "Tech Enthusiast",
-          "pillar_tech_desc": "Passionate about exploring all facets of technology—computers, mobile ecosystems, hardware, software, modern tools, and system innovations.",
-          "pillar_ps_title": "Problem Solver",
-          "pillar_ps_desc": "Driven by a natural urge to dig deep into real-world problems and workflow bottlenecks in any domain, engineering clean and practical solutions.",
-          "pillar_ct_title": "Creative Thinker",
-          "pillar_ct_desc": "Merging aesthetic intuition with logical analysis. Looking beyond conventional methods to find smarter, more inventive ways to solve challenges.",
-          "pillar_pl_title": "Practical Learner",
-          "pillar_pl_desc": "A hands-on learner who believes the best way to master anything is through direct implementation, building functional tools, and continuous experimentation.",
-          "work_heading1": "Design Approach & Philosophy",
-          "work_p1": "For me, design is not merely about decorating a canvas; it is an <em>Amanah</em> (a trust) that demands integrity, sincerity, and purpose. I approach every project with the belief that visual communication should be meaningful, modest, and genuinely beneficial.",
-          "work_p2": "In a digital space often overwhelmed by excessive noise, I prioritize intentional simplicity. My creative process centers on thoughtful typography, balanced whitespace, and purposeful color harmony. Every line, curve, and layout choice is crafted to convey a clear message without compromising on ethical values or artistic elegance.",
-          "work_heading2": "Core Services & Capabilities",
-          "work_service1": "<strong>Brand Identity:</strong> Meaningful logos, cohesive color palettes, and visual systems built on balance and clarity.",
-          "work_service2": "<strong>Typography & Layout Design:</strong> Clean editorial layouts, Arabic/Latin typography integration, and print-ready compositions.",
-          "work_service3": "<strong>Digital & Social Media Creatives:</strong> Refined, eye-catching visual assets that maintain aesthetic poise and ethical standards.",
-          "work_service4": "<strong>Visual Concept Development:</strong> Transforming abstract ideas into structured, functional, and timeless visual assets.",
-          "work_title": "Showcase",
-          "showcase_intro": "Custom-built software utilities, workflow automation tools, and creative scripts. Browse projects side-by-side below.",
-          "showcase_tab_1": "1. Bangla Proofreader",
-          "showcase_tab_2": "2. PDFCreator.jsx",
-          "showcase_tab_3": "3. Bornomala Trio Font",
-          "showcase_next_btn": "Next Project: PDFCreator.jsx",
-          "showcase_prev_btn": "Previous Project",
-          "showcase_next_tools_btn": "Next: Upcoming Tools",
-          "showcase_first_btn": "Back to First Project",
-          "slide_badge_1": "Project 1 of 4",
-          "slide_badge_2": "Project 2 of 4",
-          "slide_badge_3": "Project 3 of 4",
-          "showcase_badge_pipeline": "In Development",
-          "showcase_badge_more": "Workflow Tools",
-          "teaser_script1_title": "InDesign Book Formatter",
-          "teaser_script1_desc": "Automated book interior layout styler, footnote aligner, and master spread generator for editorial publishing.",
-          "teaser_script2_title": "Photoshop Batch Art Exporter",
-          "teaser_script2_desc": "Instant multi-format asset export with color profile conversion and smart tagging for social media & print.",
-          "teaser_note": "Have a custom repetitive design workflow you'd like automated? Feel free to reach out via Contact.",
-          "bp_badge_app": "AI Desktop App",
-          "bp_badge_version": "v1.7.0",
-          "bp_title": "Bangla Proofreader (বাংলা প্রুফরিডার)",
-          "bp_subtitle": "AI-Assisted Windows Desktop Utility for Bangla Proofreading, Bijoy-to-Unicode Conversion & Linguistic Correction",
-          "bp_btn_download": "Download Setup v1.7.0 (.exe)",
-          "bp_btn_github": "View on GitHub",
-          "caption_side_by_side": "Side-by-Side Review: Word-level difference comparison with synced scrolling",
-          "caption_inline_diff": "Inline Diff View: Color-coded differences with deletions and corrections",
-          "caption_changes_list": "Changes List: Interactive table of accepted and rejected suggestions",
-          "caption_dark_mode": "Dark Theme: Sleek, high-contrast dark UI for comfortable night work",
-          "caption_settings": "Settings Dialog: Theme mode, Gemini API key, and custom global hotkeys",
-          "caption_api_guide": "Free API Guide: Step-by-step instructions to get a 100% free Gemini API key",
-          "thumb_side_by_side": "Side-by-Side",
-          "thumb_inline_diff": "Inline Diff",
-          "thumb_changes_list": "Changes List",
-          "thumb_dark_mode": "Dark Mode",
-          "thumb_settings": "Settings",
-          "thumb_api_guide": "Free API Guide",
-          "bp_feat1_title": "Global Hotkey (Ctrl+Alt+B)",
-          "bp_feat1_desc": "Select text in Word, Illustrator, browser, or any app and trigger instant proofreading with a shortcut.",
-          "bp_feat2_title": "Auto Bijoy-to-Unicode",
-          "bp_feat2_desc": "Seamlessly converts legacy Bijoy (ANSI) text to Unicode upon pasting, saving time and manual conversion.",
-          "bp_feat3_title": "Arabic Script & Harkat Protection",
-          "bp_feat3_desc": "100% preserves Quranic verses, Hadith, and Islamic invocations with diacritics inside Bangla text.",
-          "bp_feat4_title": "BD Location Gazetteer",
-          "bp_feat4_desc": "Built-in verified database of all Bangladesh districts, upazilas, thanas, and unions for accurate spelling.",
-          "bp_feat5_title": "Selective Suggestions Control",
-          "bp_feat5_desc": "Easily choose which spelling corrections to accept or reject with individual checkboxes before replacing.",
-          "bp_feat6_title": "Direct Active App Replace",
-          "bp_feat6_desc": "'Replace in Active App' injects corrected text directly into Illustrator, Word, or any text editor with 1 click.",
-          "tech_stack_label": "Built With:",
-          "pdfc_badge_type": "Illustrator Script",
-          "pdfc_badge_protection": "Vector to Raster PDF",
-          "pdfc_badge_free": "Free Download",
-          "pdfc_title": "PDFCreator.jsx — Client Proof PDF Generator",
-          "pdfc_subtitle": "Automated Illustrator script to generate crisp, multi-page client proof PDFs while protecting raw vector source assets by flattening into high-res raster pages.",
-          "pdfc_usage_guide": "Illustrator Menu: <strong>File &gt; Scripts &gt; Other Script... &gt; PDFCreator.jsx</strong>",
-          "pdfc_btn_download": "Download PDFCreator.jsx",
-          "pdfc_feat1_title": "Vector Source Protection",
-          "pdfc_feat1_desc": "Flattens vector artwork into high-res raster pages so clients can clearly inspect proofs without ever extracting or stealing raw vector paths.",
-          "pdfc_feat2_title": "Multi-page Book & Artboard Support",
-          "pdfc_feat2_desc": "Seamlessly compiles single or multi-artboard books, brochures, and catalogs into a single, unified multi-page PDF in exact page order.",
-          "pdfc_feat3_title": "1-Click Full Automation",
-          "pdfc_feat3_desc": "Zero tedious manual steps: run the script from Illustrator, and it automatically executes export, sizing, and PDF compilation.",
-          "pdfc_feat4_title": "Silent Background Engine",
-          "pdfc_feat4_desc": "Custom binary PDF generator writes directly to disk without launching new Illustrator windows or slowing down your workflow.",
-          "pdfc_feat5_title": "Smart Output Location",
-          "pdfc_feat5_desc": "Automatically saves the generated PDF in the exact folder of your source .ai file using the document's original name.",
-          "pdfc_feat6_title": "Auto Temp Cleanup",
-          "pdfc_feat6_desc": "Instantly purges and deletes all intermediate raster cache files upon completion, leaving your computer clean and uncluttered.",
-          "showcase_coming_soon_title": "More Adobe Scripts & Automation Coming Soon",
-          "showcase_coming_soon_desc": "Custom productivity scripts for Adobe Photoshop, Illustrator & InDesign are currently being curated for this showcase.",
-          "about_title": "About",
-          "about_p1": "Assalamu Alaikum. I am a graphic designer, tech-driven developer, and automation creator. I view creativity not merely as a skill, but as an <em>Amanah</em> (a sacred trust) bound to sincerity, integrity, and purposeful benefit.",
-          "about_p2": "My journey began in visual design—drawn to refined typography, balanced whitespace, and purposeful minimalism. Yet through hands-on experience, I learned that creating beautiful visuals is not enough; the workflow itself must be simple, organized, and truly efficient.",
-          "about_p3": "This insight sparked my deep passion for technology and programming. I love exploring new technologies, getting to the root of problems to engineer practical solutions, and finding smarter ways to streamline daily tasks. Whether crafting custom scripts, simplifying file conversions, or building standalone software and automation tools, my core motivation remains singular: eliminating unnecessary friction so people's time and creativity can flourish.",
-          "contact_title": "Contact",
-          "label_name": "Name",
-          "label_email": "Email (Optional)",
-          "label_message": "Message",
-          "btn_send": "Contact on WhatsApp",
-          "btn_reset": "Reset",
-          "about_p4": "I believe the most effective way to learn is through hands-on application. Whenever I discover something new, I immediately put it to work in real-world scenarios. Design teaches me to think aesthetically, programming teaches me to analyze problems logically, and automation teaches me to accomplish tasks with greater intelligence.",
-          "about_p5": "To me, technology is not just a badge of modern life; it is an empowering medium to make human effort simpler. Be it an elegant design, an efficient script, or a tiny time-saving utility, I always seek the harmony between practical utility and creative craftsmanship.",
-          "about_p6": "My goal is never just to build things for the sake of building, but to create things that genuinely serve a purpose. Solutions that simplify complexity, automate repetitive grind, and allow people to focus on their authentic creative voice.",
-          "about_p7": "I am continuously learning, experimenting, and refining my craft. For I believe the true worth of knowledge lies not merely in what we know, but in how much genuine benefit we can bring to others.",
-          "showcase_tab_4": "4. More Tools & Scripts",
-          "slide_badge_4": "Project 4 of 4",
-          "showcase_next_font_btn": "Next: Bornomala Trio Font",
-          "btf_badge_type": "Custom Multilingual Font",
-          "btf_badge_scripts": "Arabic • Bangla • English",
-          "btf_badge_weights": "Regular & Bold",
-          "btf_title": "Bornomala Trio — Multilingual Font (Arabic, Bangla, English)",
-          "btf_subtitle": "A unified tri-lingual typeface combining Arabic, Bengali, and English in a single synchronized baseline—available in both Regular and Bold weights for print, digital, and editorial publishing.",
-          "btf_specimen1_label": "Font Specimen: Regular & Bold Typography Display",
-          "btf_specimen2_label": "Font Specimen: Arabic, Bangla & English Composition",
-          "btf_credits_title": "Special Attribution & Gratitude",
-          "btf_credits_desc": "Heartfelt gratitude and credit to the creators of <strong>Bornomala</strong> and <strong>Traditional Arabic</strong> fonts. Bornomala Trio is crafted through the thoughtful fusion and metric alignment of these two timeless everyday typefaces with clean Latin typography, making multilingual publishing effortless.",
-          "btf_btn_zip": "Download Font Bundle (.zip)",
-          "btf_btn_regular": "Regular (.ttf)",
-          "btf_btn_bold": "Bold (.ttf)",
-          "btf_feat1_title": "3-in-1 Multilingual Harmony",
-          "btf_feat1_desc": "Seamlessly switch between Arabic, Bengali, and English inside the same sentence or paragraph without font replacement issues.",
-          "btf_feat2_title": "Synchronized Baseline & X-Height",
-          "btf_feat2_desc": "Carefully normalized vertical metrics ensure Arabic diacritics (harkat) and Bengali vowel marks (kar/fola) stay balanced without clipping.",
-          "btf_feat3_title": "Dual Weights: Regular & Bold",
-          "btf_feat3_desc": "Includes both 400 Regular for comfortable body reading and 700 Bold for strong, impactful headings and emphasis.",
-          "btf_feat4_title": "Ideal for Islamic & Academic Publishing",
-          "btf_feat4_desc": "Perfect for Quranic translations, Hadith collections, Madrasah textbooks, academic papers, and bilingual cultural publications.",
-          "btf_feat5_title": "Universal Software Support",
-          "btf_feat5_desc": "Fully compatible with Adobe InDesign, Illustrator, Photoshop, MS Word, mobile apps, and web @font-face CSS.",
-          "btf_feat6_title": "100% Free & Open Resource",
-          "btf_feat6_desc": "Available completely free for personal and commercial creative work. Download individual TTF files or the complete ZIP package.",
-          "btf_live_preview_label": "Live Multilingual Font Preview:"
-     },
-     "bn": {
-          "header_sub": "গ্রাফিক ডিজাইনার &bull; অটোমেশনপ্রেমী &bull; টেক উৎসাহী &bull; প্রবলেম সলভার <br>উদ্দেশ্যপূর্ণ ভিজ্যুয়াল ডিজাইনের সাথে স্মার্ট অটোমেশন, ক্রিয়েটিভ থিংকিং ও কার্যকরী প্রযুক্তির মেলবন্ধন।",
-          "nav_intro": "পরিচিতি",
-          "nav_work": "শোকেস",
-          "nav_about": "সম্পর্কে",
-          "nav_contact": "যোগাযোগ",
-          "intro_title": "পরিচিতি",
-          "intro_text": "আসসালামু আলাইকুম, আমি আমিন—একজন গ্রাফিক ডিজাইনার, প্রযুক্তিপ্রেমী ও বাস্তব সমস্যার কার্যকর সমাধান খুঁজতে আগ্রহী একজন মানুষ। সৃজনশীল ভাবনাকে ডিজাইনে রূপ দেওয়ার পাশাপাশি নতুন প্রযুক্তি ঘাঁটাঘাঁটি, প্রয়োজনীয় টুলস তৈরি এবং পুনরাবৃত্তিমূলক কাজ অটোমেট করতে ভালোবাসি। আমার সৃজনশীলতা ও প্রযুক্তির জগতে আপনাকে স্বাগতম।",
-          "intro_pillars_heading": "<i class=\"icon fa-user-circle-o\"></i> আমার পরিচয় ও দক্ষতার পরিধি",
-          "pillar_gd_title": "গ্রাফিক ডিজাইনার",
-          "pillar_gd_desc": "মার্জিত টাইপোগ্রাফি, নিখুঁত স্পেসিং এবং পরিচ্ছন্ন নান্দনিকতার সমন্বয়ে অর্থপূর্ণ ভিজ্যুয়াল ব্র্যান্ডিং ও এডিটোরিয়াল ডিজাইন তৈরি করি।",
-          "pillar_auto_title": "অটোমেশনপ্রেমী",
-          "pillar_auto_desc": "যেকোনো ধরনের একঘেয়ে ও পুনরাবৃত্তিমূলক কাজ অটোমেট করতে ভালোবাসি। স্ক্রিপ্ট ও নিজস্ব টুলস তৈরির মাধ্যমে কাজের জটিলতা দূর করে সময় ও শ্রম বাঁচাই।",
-          "pillar_tech_title": "প্রযুক্তিপ্রেমী",
-          "pillar_tech_desc": "কম্পিউটার, মোবাইল, হার্ডওয়্যার ও সফটওয়্যার—প্রযুক্তির যেকোনো নতুন উদ্ভাবন ও টুলস নিয়ে ঘাঁটাঘাঁটি ও গবেষণা করতে আমি দারুণ উৎসাহী।",
-          "pillar_ps_title": "প্রবলেম সলভার",
-          "pillar_ps_desc": "যেকোনো কাজের বাস্তব সমস্যা ও চ্যালেঞ্জের গভীরে গিয়ে কার্যকর ও বাস্তবসম্মত সমাধান খুঁজে বের করা আমার স্বভাবজাত আনন্দ।",
-          "pillar_ct_title": "ক্রিয়েটিভ থিংকার",
-          "pillar_ct_desc": "সমস্যাকে শুধু গতানুগতিকভাবে না দেখে নান্দনিক অনুভূতি ও যৌক্তিক বিশ্লেষণের সমন্বয়ে নতুন উপায়ে কার্যকরী সমাধানের পথ খুঁজি।",
-          "pillar_pl_title": "প্র্যাক্টিক্যাল লার্নার",
-          "pillar_pl_desc": "নতুন যা-ই শিখি, তা সরাসরি নিজের বাস্তব কাজে প্রয়োগে বিশ্বাসী। হাতে-কলমে কাজ করা ও পরীক্ষা-নিরীক্ষার মাধ্যমেই আমার দক্ষতার বিকাশ ঘটে।",
-          "work_heading1": "ডিজাইন দর্শন ও দৃষ্টিভঙ্গি",
-          "work_p1": "আমার কাছে ডিজাইন কেবল ক্যানভাস সাজানো নয়; এটি একটি <em>আমানত</em> যা সততা, আন্তরিকতা ও উদ্দেশ্যের দাবি রাখে। আমি বিশ্বাস করি ভিজ্যুয়াল যোগাযোগ হওয়া উচিত অর্থপূর্ণ ও উপকারী।",
-          "work_p2": "ডিজিটাল দুনিয়ার কোলাহলে আমি সরলতাকে প্রাধান্য দিই। মার্জিত টাইপোগ্রাফি, ব্যালান্সড স্পেসিং এবং কালার হারমোনির মাধ্যমে নৈতিক মান ঠিক রেখে কাজ তৈরি করি।",
-          "work_heading2": "প্রধান সেবাসমূহ",
-          "work_service1": "<strong>ব্র্যান্ড আইডেন্টিটি:</strong> অর্থপূর্ণ লোগো এবং সুবিন্যস্ত কালার প্যালেট তৈরি।",
-          "work_service2": "<strong>টাইপোগ্রাফি ও লেআউট:</strong> আরবি ও ইংরেজি টাইপোগ্রাফির সমন্বয়ে পরিচ্ছন্ন প্রিন্ট ডিজাইন।",
-          "work_service3": "<strong>ডিজিটাল ও সোশ্যাল ক্রিয়েটিভস:</strong> মার্জিত এবং দৃষ্টিনন্দন সোশ্যাল মিডিয়া ভিজ্যুয়াল।",
-          "work_service4": "<strong>কনসেপ্ট ডেভেলপমেন্ট:</strong> আইডিয়াকে সময়োপযোগী ও কার্যকরী ডিজাইনে রূপান্তর।",
-          "work_title": "শোকেস",
-          "showcase_intro": "আমার নিজের তৈরি সফটওয়্যার ইউটিলিটি, ক্রিয়েটিভ অটোমেশন স্ক্রিপ্ট এবং ডিজাইনার ওয়ার্কফ্লো টুলস। স্লাইড করে প্রজেক্টগুলো দেখুন।",
-          "showcase_tab_1": "১. বাংলা প্রুফরিডার",
-          "showcase_tab_2": "২. PDFCreator.jsx",
-          "showcase_tab_3": "৩. বর্ণমালা ট্রায়ো ফন্ট",
-          "showcase_next_btn": "পরবর্তী প্রজেক্ট: PDFCreator.jsx",
-          "showcase_prev_btn": "পূর্ববর্তী প্রজেক্ট",
-          "showcase_next_tools_btn": "পরবর্তী: নতুন টুলস",
-          "showcase_first_btn": "প্রথম প্রজেক্টে ফিরুন",
-          "slide_badge_1": "প্রজেক্ট ১ / ৪",
-          "slide_badge_2": "প্রজেক্ট ২ / ৪",
-          "slide_badge_3": "প্রজেক্ট ৩ / ৪",
-          "showcase_badge_pipeline": "ডেভেলপমেন্ট চলমান",
-          "showcase_badge_more": "ওয়ার্কফ্লো টুলস",
-          "teaser_script1_title": "ইনডিজাইন বুক ফরম্যাটার",
-          "teaser_script1_desc": "বই বা প্রকাশনার অভ্যন্তরীণ লেআউট, পাদটীকা (ফুটনোট) অ্যালাইনমেন্ট ও মাস্টার স্প্রেড স্বয়ংক্রিয়ভাবে সাজানোর স্ক্রিপ্ট।",
-          "teaser_script2_title": "ফটোশপ ব্যাচ আর্ট এক্সপোর্টার",
-          "teaser_script2_desc": "সোশ্যাল মিডিয়া ও প্রিন্টের জন্য এক ক্লিকে বিভিন্ন ফরম্যাটে ছবি এক্সপোর্ট ও কালার প্রোফাইল রূপান্তর টুল।",
-          "teaser_note": "আপনার কাজের কোনো একঘেয়ে বা দীর্ঘ ধাপ স্বয়ংক্রিয় করতে চাইলে সরাসরি যোগাযোগের মাধ্যমে জানাতে পারেন।",
-          "bp_badge_app": "এআই ডেস্কটপ অ্যাপ্লিকেশন",
-          "bp_badge_version": "ভার্সন ১.৭.০",
-          "bp_title": "বাংলা প্রুফরিডার (Bangla Proofreader)",
-          "bp_subtitle": "সিস্টেম-ওয়াইড গ্লোবাল শর্টকাট, স্বয়ংক্রিয় বিজয়-ইউনিকোড কনভার্টার, আরবি হরকত সুরক্ষা ও এআই-সহায়ক আধুনিক বাংলা প্রুফরিডার",
-          "bp_btn_download": "ইনস্টলার ডাউনলোড v1.7.0 (.exe)",
-          "bp_btn_github": "গিটহাবে সোর্স কোড দেখুন",
-          "caption_side_by_side": "পাশাপাশি তুলনা: ভুল ও শুদ্ধ শব্দের কালার-কোডেড ভিজ্যুয়াল পার্থক্য এবং সিঙ্ক্রোনাইজড স্ক্রলিং",
-          "caption_inline_diff": "ইনলাইন পার্থক্য: কাটা দাগ ও সবুজ রঙে টেক্সটের অভ্যন্তরীণ পরিবর্তনের ভিউ",
-          "caption_changes_list": "পরিবর্তন তালিকা: প্রতিটি সংশোধনের বিস্তারিত টেবিল এবং চেকমার্ক অপশন",
-          "caption_dark_mode": "ডার্ক মোড: রাতে বা দীর্ঘ সময় কাজের সুবিধার্থে আকর্ষণীয় ডার্ক ইন্টারফেস",
-          "caption_settings": "সেটিংস ডায়ালগ: থিম পরিবর্তন, জেমিনি এপিআই কি ও কাস্টম গ্লোবাল শর্টকাট কনফিগারেশন",
-          "caption_api_guide": "ফ্রি এপিআই গাইড: সম্পূর্ণ বিনামূল্যে ব্যক্তিগত Gemini API Key নেওয়ার সহজ ৫ ধাপ",
-          "thumb_side_by_side": "পাশাপাশি তুলনা",
-          "thumb_inline_diff": "ইনলাইন ভিউ",
-          "thumb_changes_list": "পরিবর্তন তালিকা",
-          "thumb_dark_mode": "ডার্ক মোড",
-          "thumb_settings": "সেটিংস",
-          "thumb_api_guide": "এপিআই গাইড",
-          "bp_feat1_title": "সিস্টেম-ওয়াইড গ্লোবাল শর্টকাট",
-          "bp_feat1_desc": "যেকোনো সফটওয়্যার (Word, Illustrator, ব্রাউজার) থেকে লেখা সিলেক্ট করে শর্টকাট চাপলেই নিমেষেই প্রুফরিডার চালু হয়।",
-          "bp_feat2_title": "অটো বিজয়-টু-ইউনিকোড কনভার্সন",
-          "bp_feat2_desc": "বিজয় (SutonnyMJ/ANSI) টেক্সট পেস্ট করার সাথে সাথে স্বয়ংক্রিয়ভাবে নির্ভুল ইউনিকোডে রূপান্তর সম্পন্ন হয়।",
-          "bp_feat3_title": "আরবি টেক্সট ও হরকত সুরক্ষা",
-          "bp_feat3_desc": "বাংলা লেখার ভেতরে থাকা কুরআনের আয়াত, হাদিস বা আরবি দোয়া ও হরকত শতভাগ অবিকৃত ও সুরক্ষিত রাখে।",
-          "bp_feat4_title": "বাংলাদেশের স্থাননাম অভিধান",
-          "bp_feat4_desc": "বাংলাদেশের জেলা, উপজেলা, থানা ও ইউনিয়নের সঠিক বানানের সমন্বিত ডেটাবেস ভ্যালিডেশন।",
-          "bp_feat5_title": "পছন্দমাফিক চেকমার্ক দিয়ে নির্বাচন",
-          "bp_feat5_desc": "প্রস্তাবিত সংশোধনীগুলোর মধ্য থেকে কোনটি গ্রহণ করবেন আর কোনটি বর্জন করবেন, তা চেকমার্ক দিয়ে সহজে বেছে নেওয়ার পূর্ণ স্বাধীনতা।",
-          "bp_feat6_title": "Active App এ সরাসরি ১-ক্লিকে প্রতিস্থাপন",
-          "bp_feat6_desc": "'Replace in Active App' বাটনে ক্লিক করলেই সরাসরি এডোবি ইলাস্ট্রেটর, ওয়ার্ড বা যেকোনো চলমান অ্যাপে শুদ্ধ লেখা পেস্ট হয়ে যায়।",
-          "tech_stack_label": "ব্যবহৃত প্রযুক্তি:",
-          "pdfc_badge_type": "ইলাস্ট্রেটর স্ক্রিপ্ট",
-          "pdfc_badge_protection": "ভেক্টর টু রাস্টার পিডিএফ",
-          "pdfc_badge_free": "ফ্রি ডাউনলোড",
-          "pdfc_title": "PDFCreator.jsx — ক্লায়েন্ট প্রুফ ও সোর্স প্রোটেকশন পিডিএফ স্ক্রিপ্ট",
-          "pdfc_subtitle": "ভেক্টর সোর্স ফাইল অক্ষুণ্ণ রেখে বই বা যে কোনো মাল্টি-পেজ .ai ফাইল থেকে ক্লায়েন্ট প্রুফের জন্য এক ক্লিকে হাই-রেজোলিউশন রাস্টার পিডিএফ তৈরির অটোমেশন স্ক্রিপ্ট।",
-          "pdfc_usage_guide": "ইলাস্ট্রেটর মেনু: <strong>File &gt; Scripts &gt; Other Script... &gt; PDFCreator.jsx</strong>",
-          "pdfc_btn_download": "PDFCreator.jsx ডাউনলোড",
-          "pdfc_feat1_title": "ভেক্টর সোর্স ফাইল সুরক্ষা",
-          "pdfc_feat1_desc": "ডিজাইনকে হাই-রেজোলিউশন রাস্টার পেজে রূপান্তর করে পিডিএফ তৈরি করে, ফলে ক্লায়েন্ট নিখুঁত প্রুফ দেখতে পেলেও মূল ভেক্টর উপাদান আলাদা করতে পারে না।",
-          "pdfc_feat2_title": "মাল্টি-পেজ বই ও আর্টবোর্ড সাপোর্ট",
-          "pdfc_feat2_desc": "বই, ব্রোশিউর বা ক্যাটালগের সবকয়টি আর্টবোর্ডকে পৃষ্ঠাক্রম অনুসারে স্বয়ংক্রিয়ভাবে একটি সুবিন্যস্ত মাল্টি-পেজ পিডিএফে সাজিয়ে তোলে।",
-          "pdfc_feat3_title": "১-ক্লিকে সম্পূর্ণ অটোমেশন",
-          "pdfc_feat3_desc": "কোনো জটিল বা দীর্ঘ ধাপ নেই—শুধু স্ক্রিপ্টটি রান করলেই স্বয়ংক্রিয়ভাবে এক্সপোর্ট, পেজ সাইজিং ও পিডিএফ কম্পাইলেশন সম্পন্ন হয়।",
-          "pdfc_feat4_title": "সাইলেন্ট ব্যাকগ্রাউন্ড ইঞ্জিন",
-          "pdfc_feat4_desc": "কাস্টম বাইনারি ইঞ্জিন দিয়ে সরাসরি ডিস্কে পিডিএফ রাইট করে; কোনো বাড়তি উইন্ডো খোলে না এবং কাজের গতিশীলতা বজায় রাখে।",
-          "pdfc_feat5_title": "স্মার্ট লোকেশনে সেভ",
-          "pdfc_feat5_desc": "মূল .ai ফাইলের নামানুসারে একই ফোল্ডারে স্বয়ংক্রিয়ভাবে পিডিএফটি সেভ হয়, ফলে ফাইল খুঁজতে ঝামেলা পোহাতে হয় না।",
-          "pdfc_feat6_title": "অটো টেম্প ফাইল ক্লিনআপ",
-          "pdfc_feat6_desc": "পিডিএফ প্রস্তুত হওয়ার সাথে সাথে সকল মধ্যবর্তী ক্যাশ ও টেম্পোরারি ছবি নিজে থেকেই ডিলিট করে ড্রাইভ পরিচ্ছন্ন রাখে।",
-          "showcase_coming_soon_title": "খুব শীঘ্রই আরও নতুন এডোবি স্ক্রিপ্ট যুক্ত হচ্ছে",
-          "showcase_coming_soon_desc": "আমার তৈরি অন্যান্য এডোবি ফটোশপ, ইলাস্ট্রেটর ও ইনডিজাইন অটোমেশন স্ক্রিপ্টগুলো খুব শীঘ্রই এই শোকেসে সাজানো হবে।",
-          "about_title": "সম্পর্কে",
-          "about_p1": "আসসালামু আলাইকুম। আমি একজন গ্রাফিক ডিজাইনার, প্রযুক্তিপ্রেমী ডেভেলপার এবং অটোমেশন নির্মাতা। সৃজনশীলতাকে আমি শুধু একটি দক্ষতা হিসেবে দেখি না; বরং সততা, আন্তরিকতা ও কল্যাণকর উদ্দেশ্যের সঙ্গে যুক্ত একটি আমানত হিসেবে বিবেচনা করি।",
-          "about_p2": "আমার আগ্রহের শুরু ভিজ্যুয়াল ডিজাইন থেকে—মার্জিত টাইপোগ্রাফি, নিখুঁত স্পেসিং এবং পরিচ্ছন্ন নান্দনিকতার প্রতি ভালো লাগা থেকেই। তবে কাজ করতে গিয়ে বুঝেছি, শুধু সুন্দর কিছু তৈরি করাই যথেষ্ট নয়; কাজের প্রক্রিয়াটিও হওয়া উচিত সহজ, সুশৃঙ্খল ও কার্যকর।",
-          "about_p3": "এই ভাবনা থেকেই প্রযুক্তি ও প্রোগ্রামিংয়ের প্রতি আমার আগ্রহ তৈরি হয়েছে। আমি নতুন প্রযুক্তি জানতে ভালোবাসি, সমস্যার গভীরে গিয়ে তার বাস্তবসম্মত সমাধান খুঁজতে পছন্দ করি এবং প্রতিদিনের কাজকে আরও সহজ করার উপায় খুঁজি। স্ক্রিপ্ট তৈরি, ফাইল কনভার্সন প্রক্রিয়া সহজ করা কিংবা নিজস্ব সফটওয়্যার ও অটোমেশন টুল তৈরির প্রচেষ্টা—সবকিছুর পেছনে আমার মূল প্রেরণা একটাই: অপ্রয়োজনীয় পরিশ্রম কমিয়ে মানুষের সময় ও সৃজনশীলতাকে আরও মূল্যবান করে তোলা।",
-          "contact_title": "যোগাযোগ",
-          "label_name": "নাম",
-          "label_email": "ইমেইল (ঐচ্ছিক)",
-          "label_message": "বার্তা",
-          "btn_send": "হোয়াটসঅ্যাপে মেসেজ পাঠান",
-          "btn_reset": "রিসেট",
-          "about_p4": "আমি বিশ্বাস করি, শেখার সবচেয়ে কার্যকর উপায় হলো বাস্তবে প্রয়োগ করা। তাই নতুন কিছু শেখার পাশাপাশি সেটিকে নিজের কাজে ব্যবহারযোগ্য করে তুলতে চেষ্টা করি। ডিজাইন আমাকে নান্দনিকভাবে চিন্তা করতে শেখায়, প্রোগ্রামিং শেখায় সমস্যাকে যৌক্তিকভাবে বিশ্লেষণ করতে, আর অটোমেশন শেখায় একই কাজ আরও বুদ্ধিমত্তার সঙ্গে সম্পন্ন করতে।",
-          "about_p5": "আমার কাছে প্রযুক্তি শুধু আধুনিকতার প্রতীক নয়; এটি মানুষের কাজ সহজ করার একটি মাধ্যম। একটি সুন্দর ডিজাইন, কার্যকর স্ক্রিপ্ট কিংবা সময় বাঁচানো ছোট্ট কোনো টুল—প্রতিটি সৃষ্টির মধ্যেই আমি ব্যবহারিক উপযোগিতা ও সৃজনশীলতার সমন্বয় খুঁজি।",
-          "about_p6": "আমার লক্ষ্য শুধু কিছু তৈরি করা নয়; বরং এমন কিছু তৈরি করা, যা সত্যিকার অর্থে কাজে আসে। এমন সমাধান, যা জটিলতাকে সরল করে, পুনরাবৃত্তিমূলক কাজকে স্বয়ংক্রিয় করে এবং মানুষকে তার প্রকৃত সৃজনশীলতায় মনোযোগ দেওয়ার সুযোগ করে দেয়।",
-          "about_p7": "আমি এখনও শিখছি, পরীক্ষা করছি এবং প্রতিনিয়ত নিজেকে উন্নত করার চেষ্টা করছি। কারণ আমার বিশ্বাস, দক্ষতার প্রকৃত মূল্য শুধু আমরা কী জানি, তার মধ্যে নয়—আমাদের জ্ঞান দিয়ে কতটা উপকার করা সম্ভব, তার মধ্যেই নিহিত।",
-          "showcase_tab_4": "৪. নতুন স্ক্রিপ্ট ও টুলস",
-          "slide_badge_4": "প্রজেক্ট ৪ / ৪",
-          "showcase_next_font_btn": "পরবর্তী: বর্ণমালা ট্রায়ো ফন্ট",
-          "btf_badge_type": "কাস্টম মাল্টিলিঙ্গুয়াল ফন্ট",
-          "btf_badge_scripts": "আরবি • বাংলা • ইংরেজি",
-          "btf_badge_weights": "রেগুলার ও বোল্ড",
-          "btf_title": "বর্ণমালা ট্রায়ো (Bornomala Trio) — ত্রিভাষিক কাস্টম ফন্ট",
-          "btf_subtitle": "আরবি, বাংলা ও ইংরেজি—এই তিনটি ভাষার নিখুঁত সমন্বয়ে তৈরি বিশেষ টাইপফেস, যেখানে একই বেসলাইনে তিনটি স্ক্রিপ্ট সাবলীলভাবে কাজ করে। রেগুলার ও বোল্ড উভয় ওজনে সম্পূর্ণ ফ্রিতে উপলব্ধ।",
-          "btf_specimen1_label": "ফন্ট নমুনা ১: রেগুলার ও বোল্ড টাইপোগ্রাফি প্রিভিউ",
-          "btf_specimen2_label": "ফন্ট নমুনা ২: আরবি, বাংলা ও ইংরেজি সমন্বিত টেক্সট",
-          "btf_credits_title": "বিশেষ কৃতজ্ঞতা ও স্বীকৃতি",
-          "btf_credits_desc": "বিশেষ কৃতজ্ঞতা <strong>'বর্নমালা' (Bornomala)</strong> এবং <strong>'ট্রেডিশনাল অ্যারাবিক' (Traditional Arabic)</strong> ফন্টের সম্মানিত নির্মাতাদের প্রতি। দৈনন্দিন জীবনে সর্বাধিক ব্যবহৃত এই দুটি ক্লাসিক ফন্টের চমৎকার কম্বিনেশনে এবং একই সাথে ইংরেজিকে নিখুঁত বেসলাইনে মিলিয়ে 'বর্ণমালা ট্রায়ো' তৈরি করা হয়েছে, যাতে একই ডকুমেন্টে তিনটি ভাষা স্বাচ্ছন্দ্যে ব্যবহার করা যায়।",
-          "btf_btn_zip": "ফন্ট বান্ডল ডাউনলোড (.zip)",
-          "btf_btn_regular": "রেগুলার (.ttf)",
-          "btf_btn_bold": "বোল্ড (.ttf)",
-          "btf_feat1_title": "৩টি ভাষার সহজ মেলবন্ধন",
-          "btf_feat1_desc": "একই অনুচ্ছেদ বা বাক্যের ভেতর আরবি, বাংলা ও ইংরেজি কোনো ফন্ট পরিবর্তন বা সাইজের অমিল ছাড়াই একসাথে অনায়াসে লেখা যায়।",
-          "btf_feat2_title": "সুষম বেসলাইন ও নিখুঁত অনুপাত",
-          "btf_feat2_desc": "আরবি হরকত এবং বাংলার কার ও যুক্তবর্ণের উচ্চতা এমনভাবে পরিমাপ করা হয়েছে যেন কোনো লেখা কেটে না যায় বা অসমান না দেখায়।",
-          "btf_feat3_title": "রেগুলার ও বোল্ড দুই ভার্সন",
-          "btf_feat3_desc": "স্বাচ্ছন্দ্যে দীর্ঘ পড়ার জন্য রেগুলার (৪০০) এবং স্পষ্ট ও আকর্ষণীয় শিরোনাম তৈরির জন্য বোল্ড (৭০০) উভয় ওজন রয়েছে।",
-          "btf_feat4_title": "বই ও প্রকাশনায় সর্বোত্তম ব্যবহার",
-          "btf_feat4_desc": "কুরআনের অনুবাদ, হাদিস সংকলন, ইসলামি কিতাব, মাদ্রাসা ও স্কুল টেক্সটবুক এবং প্রকাশনার কাজে ব্যবহারের জন্য আদর্শ।",
-          "btf_feat5_title": "সকল সফটওয়্যারে কাজ করে",
-          "btf_feat5_desc": "এডোবি ইনডিজাইন, ইলাস্ট্রেটর, ফটোশপ, মাইক্রোসফট ওয়ার্ড এবং ওয়েব ও মোবাইল সিস্টেমে নির্বিঘ্নে সাপোর্ট করে।",
-          "btf_feat6_title": "সম্পূর্ণ বিনামূল্যে উন্মুক্ত",
-          "btf_feat6_desc": "ব্যক্তিগত ও বাণিজ্যিক সব ধরনের কাজের জন্য সম্পূর্ণ বিনামূল্যে ডাউনলোড করে ব্যবহার করার উন্মুক্ত সুযোগ।",
-          "btf_live_preview_label": "লাইভ ফন্ট প্রিভিউ (বাংলা • আরবি • ইংরেজি):"
-     },
-     "ar": {
-          "header_sub": "مصمم جرافيك &bull; شغوف بالأتمتة &bull; مهتم بالتقنية &bull; حلّال للمشكلات <br>دمج التصميم البصري الهادف مع أتمتة الأعمال، والتفكير الإبداعي والحلول التقنية المبتكرة.",
-          "nav_intro": "مقدمة",
-          "nav_work": "معرض الأعمال",
-          "nav_about": "عنّي",
-          "nav_contact": "تواصل",
-          "intro_title": "مقدمة",
-          "intro_text": "السلام عليكم، أنا أمين، مصمم جرافيك شغوف بالتقنية وإيجاد الحلول العملية. أستمتع بتحويل الأفكار الإبداعية إلى تصاميم هادفة، واستكشاف الأدوات المفيدة، وأتمتة المهام المتكررة لجعل العمل أبسط وأكثر كفاءة. أهلاً بكم في مساحتي الإبداعية والتقنية.",
-          "intro_pillars_heading": "<i class=\"icon fa-user-circle-o\"></i> مجالات تركيزي وخبراتي المتكاملة",
-          "pillar_gd_title": "مصمم جرافيك",
-          "pillar_gd_desc": "صناعة هويات بصرية هادفة وتيبوغرافيا متوازنة وتخطيطات نقية قائمة على البساطة والجماليات المدروسة.",
-          "pillar_auto_title": "شغوف بالأتمتة",
-          "pillar_auto_desc": "شغوف بأتمتة المهام الروتينية المتكررة في أي مسار عمل. بناء برمجيات وأدوات مخصصة لتوفير الوقت والجهد وتسهيل الإنجاز.",
-          "pillar_tech_title": "مهتم بالتقنية",
-          "pillar_tech_desc": "شغوف باستكشاف كافة أبعاد التقنية — من أجهزة الكمبيوتر والهواتف الذكية، إلى العتاد والبرمجيات وأحدث الأدوات الرقمية.",
-          "pillar_ps_title": "حلّال للمشكلات",
-          "pillar_ps_desc": "مدفوع بشغف فطري للتعمق في المشكلات العملية وعقبات العمل في أي مجال، وابتكار حلول واقعية وذكية لمعالجتها.",
-          "pillar_ct_title": "مفكر إبداعي",
-          "pillar_ct_desc": "الجمع بين الحدس الفني والتحليل المنطقي. التفكير خارج الأطر التقليدية لابتكار طرق أكثر ذكاءً وفاعلية لمواجهة التحديات.",
-          "pillar_pl_title": "متعلّم تطبيقي",
-          "pillar_pl_desc": "متعلم عملي يؤمن بأن أفضل طريقة لاكتساب المعرفة هي التطبيق المباشر، وبناء أدوات وظيفية، والتجربة والتحسين المستمر.",
-          "work_heading1": "نهج وفلسفة التصميم",
-          "work_p1": "بالنسبة لي، التصميم ليس مجرد تزيين؛ بل هو <em>أمانة</em> تتطلب النزاهة والإخلاص والهدف. أسعى لتقديم رسائل بصرية هادفة ونافعة.",
-          "work_p2": "في عالم رقمي مليء بالضوضاء، أعطي الأولوية للبساطة الهادفة مع التركيز على التيبوغرافيا المتناسقة والمساحات المتوازنة.",
-          "work_heading2": "الخدمات والقدرات الأساسية",
-          "work_service1": "<strong>الهوية البصرية:</strong> شعارات معبرة، ولوحات ألوان متناسقة مبنية على التوازن والوضوح.",
-          "work_service2": "<strong>تصميم التيبوغرافيا والتخطيط:</strong> تصاميم تحريرية متقنة تدمج الخطوط العربية واللاتينية باحترافية.",
-          "work_service3": "<strong>تصاميم وسائل التواصل:</strong> محتوى بصري راقٍ يحافظ على الهيبة والجمال.",
-          "work_service4": "<strong>تطوير المفاهيم البصرية:</strong> تحويل الأفكار المجردة إلى أصول بصرية وظيفية وخالدة.",
-          "work_title": "معرض المشاريع",
-          "showcase_intro": "استكشف برمجياتي المخصصة وأدوات الأتمتة الإبداعية وحلول تحسين سير العمل. تصفح المشاريع جنباً إلى جنب أدناه.",
-          "showcase_tab_1": "١. مدقق البنغالية",
-          "showcase_tab_2": "٢. PDFCreator.jsx",
-          "showcase_tab_3": "٣. خط بورنومالا تريو",
-          "showcase_next_btn": "المشروع التالي: PDFCreator.jsx",
-          "showcase_prev_btn": "المشروع السابق",
-          "showcase_next_tools_btn": "التالي: أدوات قادمة",
-          "showcase_first_btn": "العودة للمشروع الأول",
-          "slide_badge_1": "المشروع ١ من ٤",
-          "slide_badge_2": "المشروع ٢ من ٤",
-          "slide_badge_3": "المشروع ٣ من ٤",
-          "showcase_badge_pipeline": "قيد التطوير",
-          "showcase_badge_more": "أدوات مسار العمل",
-          "teaser_script1_title": "منسق كتب إن ديزاين",
-          "teaser_script1_desc": "أداة أتمتة لتنسيق الصفحات الداخلية للكتب، ومحاذاة الحواشي السفلية، وبناء القوالب الرئيسية للنشر المكتبي.",
-          "teaser_script2_title": "مصدّر الدفعات لفوتوشوب",
-          "teaser_script2_desc": "تصدير فوري متعدد الصيغ للأصول واللوحات الفنية مع تحويل ملفات الألوان وإضافة العلامات الذكية للنشر والطباعة.",
-          "teaser_note": "هل لديك مسار عمل تصميمي متكرر ترغب في أتمتته؟ لا تتردد في مراسلتي عبر صفحة التواصل.",
-          "bp_badge_app": "تطبيق سطح مكتب بالذكاء الاصطناعي",
-          "bp_badge_version": "الإصدار 1.7.0",
-          "bp_title": "مدقق اللغة البنغالية (Bangla Proofreader)",
-          "bp_subtitle": "أداة سطح مكتب بنظام ويندوز مدعومة بالذكاء الاصطناعي للتدقيق اللغوي البنغالي والتحويل التلقائي وحماية النصوص العربية",
-          "bp_btn_download": "تحميل البرنامج v1.7.0 (.exe)",
-          "bp_btn_github": "عرض الكود على GitHub",
-          "caption_side_by_side": "مقارنة جنباً إلى جنب: تظليل الفروق النصية بدقة مع تمرير متزامن",
-          "caption_inline_diff": "المقارنة المدمجة: إبراز الحذف والتصحيح بترميز لوني واضح",
-          "caption_changes_list": "قائمة التعديلات: جدول تفاعلي للتصحيحات المقترحة وإمكانية قبولها",
-          "caption_dark_mode": "الوضع الداكن: واجهة أنيقة ومريحة للعين أثناء العمل ليلاً",
-          "caption_settings": "نافذة الإعدادات: اختيار السمة ومفتاح Gemini واختصارات النظام",
-          "caption_api_guide": "دليل API المجاني: خطوات بسيطة للحصول على مفتاح Gemini مجاني تماماً",
-          "thumb_side_by_side": "جنباً إلى جنب",
-          "thumb_inline_diff": "مقارنة مدمجة",
-          "thumb_changes_list": "قائمة التعديلات",
-          "thumb_dark_mode": "الوضع الداكن",
-          "thumb_settings": "الإعدادات",
-          "thumb_api_guide": "دليل API",
-          "bp_feat1_title": "اختصار عام للنظام (Ctrl+Alt+B)",
-          "bp_feat1_desc": "حدد أي نص في Word أو Illustrator أو المتصفح وابدأ التدقيق فورياً عبر الاختصار.",
-          "bp_feat2_title": "تحويل تلقائي من بيجوي إلى يونيكود",
-          "bp_feat2_desc": "يحول نصوص خط بيجوي القديمة تلقائياً إلى يونيكود بمجرد اللصق مما يوفر الوقت.",
-          "bp_feat3_title": "حماية النصوص العربية والحركات",
-          "bp_feat3_desc": "يحافظ بدقة 100% على الآيات القرآنية والأحاديث والتشكيل داخل النصوص البنغالية.",
-          "bp_feat4_title": "معجم المواقع الجغرافية لبنغلاديش",
-          "bp_feat4_desc": "قاعدة بيانات معتمدة لأسماء المناطق والمحافظات لضمان صحة الإملاء الجغرافي.",
-          "bp_feat5_title": "تحديد وقبول الاقتراحات بحرية",
-          "bp_feat5_desc": "حرية كاملة لاختيار التصحيحات المرغوبة وقبولها أو تجاهلها عبر مربعات الاختيار بكل سهولة قبل التطبيق.",
-          "bp_feat6_title": "استبدال فوري في التطبيق النشط",
-          "bp_feat6_desc": "بنقرة واحدة يتم استبدال ولصق النص المصحح مباشرة داخل إليستريتور أو وورد أو أي محرر نصوص نشط.",
-          "tech_stack_label": "التقنيات المستخدمة:",
-          "pdfc_badge_type": "برمجية إليستريتور",
-          "pdfc_badge_protection": "بي دي إف محمي نقطياً",
-          "pdfc_badge_free": "تحميل مجاني",
-          "pdfc_title": "PDFCreator.jsx — أداة تصدير ملفات PDF الآمنة لبرنامج إليستريتور",
-          "pdfc_subtitle": "برمجية نصية لأدوبي إليستريتور لتصدير كتب وملفات .ai متعددة الصفحات كملف PDF عالي الدقة دون كشف أو فقدان ملفات الفيكتور الأصلية.",
-          "pdfc_usage_guide": "قائمة إليستريتور: <strong>File &gt; Scripts &gt; Other Script... &gt; PDFCreator.jsx</strong>",
-          "pdfc_btn_download": "تحميل PDFCreator.jsx",
-          "pdfc_feat1_title": "حماية ملفات الفيكتور الأصلية",
-          "pdfc_feat1_desc": "يحول التصاميم المتجهية إلى صفحات نقطية عالية الدقة، مما يتيح للعميل مراجعة العمل بدقة فائقة دون إمكانية سحب أو سرقة خطوط الفيكتور الأصلية.",
-          "pdfc_feat2_title": "دعم الكتب وتعدد ألواح الرسم (Artboards)",
-          "pdfc_feat2_desc": "يجمع كافة صفحات الكتب والكتالوجات المتعددة في ملف PDF موحد متعدد الصفحات بدقة وبنفس ترتيب الصفحات الأصلي.",
-          "pdfc_feat3_title": "أتمتة كاملة بنقرة واحدة",
-          "pdfc_feat3_desc": "بدون خطوات يدوية معقدة: بمجرد تشغيل البرمجية النصية من إليستريتور، تقوم تلقائياً بالتصدير، ضبط الأبعاد، وبناء ملف الـ PDF كاملاً.",
-          "pdfc_feat4_title": "محرك صامت في الخلفية",
-          "pdfc_feat4_desc": "محرك إنشاء ملفات PDF ثنائي يكتب الملف مباشرة على القرص دون فتح نوافذ جديدة في البرنامج ودون إبطاء سير العمل.",
-          "pdfc_feat5_title": "حفظ ذكي في نفس المسار",
-          "pdfc_feat5_desc": "يحفظ ملف الـ PDF الناتج تلقائياً في نفس مجلد ملف .ai الأصلي وبالاسم المطابق للوثيقة لتسهيل الوصول إليه فوراً.",
-          "pdfc_feat6_title": "تنظيف تلقائي للملفات المؤقتة",
-          "pdfc_feat6_desc": "يحذف فوراً كافة الملفات المؤقتة وذاكرة التخزين الوسيطة بعد الانتهاء، محافظاً على نظافة مساحة القرص لديك.",
-          "showcase_coming_soon_title": "المزيد من برمجيات أدوبي والأتمتة قريباً",
-          "showcase_coming_soon_desc": "يتم حالياً إعداد باقة مخصصة من برمجيات الأتمتة لبرامج فوتوشوب وإليستريتور وإن ديزاين لهذا المعرض.",
-          "about_title": "عنّي",
-          "about_p1": "السلام عليكم. أنا مصمم جرافيك، مطور شغوف بالتقنية وصانع لأدوات الأتمتة. لا أنظر إلى الإبداع كمجرد مهارة؛ بل أعتبره <em>أمانة</em> ترتبط بالإخلاص والنزاهة والغاية النافعة.",
-          "about_p2": "بدأت رحلتي من التصميم البصري — شغوفاً بالتيبوغرافيا الراقية، والمساحات المتوازنة، والجماليات النقية. لكن من خلال الممارسة العملية، أدركت أن مجرد صنع تصاميم جميلة لا يكفي؛ بل يجب أن يكون مسار العمل ذاته بسيطاً، منظماً وفعالاً.",
-          "about_p3": "ومن هذا المنطلق نما شغفي بالتقنية والبرمجة. أحب استكشاف التقنيات الجديدة، والتعمق في جوهر المشكلات لإيجاد حلول واقعية، والبحث المستمر عن طرق لتسهيل العمل اليومي. سواء كان ذلك عبر كتابة البرمجيات النصية، أو تبسيط تحويل الملفات، أو بناء برامج وأدوات أتمتة مخصصة — يبقى دافعي الأساسي واحداً: القضاء على الجهد غير المجدي لرفع قيمة وقت المبدعين وطاقتهم.",
-          "contact_title": "تواصل معي",
-          "label_name": "الاسم",
-          "label_email": "البريد الإلكتروني (اختياري)",
-          "label_message": "الرسالة",
-          "btn_send": "تواصل عبر واتساب",
-          "btn_reset": "إعادة تعيين",
-          "about_p4": "أؤمن بأن أكثر طرق التعلم فاعلية هي الممارسة والتطبيق المباشر. وحينما أتعلم شيئاً جديداً، أسعى فوراً لتوظيفه عملياً. يعلمني التصميم التفكير الجمالي، وتعلمني البرمجة التحليل المنطقي للمشكلات، وتعلمني الأتمتة إنجاز الأعمال بذكاء ومرونة أكبر.",
-          "about_p5": "بالنسبة لي، التقنية ليست مجرد رمز للحداثة؛ بل هي وسيلة لتيسير حياة الناس وعملهم. وسواء كان عملاً بصرياً متقناً، أو برمجية فعالة، أو أداة صغيرة توفر دقائق ثمينة — أبحث دوماً عن التناغم بين الفائدة العملية واللمسة الإبداعية.",
-          "about_p6": "غايتي ليست مجرد صناعة الأشياء، بل ابتكار ما ينفع الناس حقاً. حلول تبسط التعقيد، وتؤتمت الأعمال الروتينية، وتمنح الإنسان فرصة للتركيز على إبداعه الحقيقي.",
-          "about_p7": "ما زلت أتعلم، وأجرب، وأسعى دوماً لتطوير نفسي. لأنني أؤمن بأن القيمة الحقيقية للمهارة لا تكمن فيما نعرفه فقط — بل في مقدار النفع والخير الذي يمكن أن نقدمه بعلمنا.",
-          "showcase_tab_4": "٤. أدوات قادمة",
-          "slide_badge_4": "المشروع ٤ من ٤",
-          "showcase_next_font_btn": "التالي: خط بورنومالا تريو",
-          "btf_badge_type": "خط مخصص متعدد اللغات",
-          "btf_badge_scripts": "عربي • بنغالي • إنجليزي",
-          "btf_badge_weights": "عادي وعريض",
-          "btf_title": "Bornomala Trio — خط موحد متعدد اللغات (عربي، بنغالي، إنجليزي)",
-          "btf_subtitle": "خط طباعي ثلاثي اللغات يدمج العربية والبنغالية والإنجليزية في خط أساس رأسي موحد وموزون — متوفر بوزنين: عادي (Regular) وعريض (Bold) للطباعة والنشر المكتبي والتصميم الرقمي.",
-          "btf_specimen1_label": "عينة الخط ١: استعراض تيبوغرافي للأوزان العادية والعريضة",
-          "btf_specimen2_label": "عينة الخط ٢: تكوين متكامل للنصوص العربية والبنغالية والإنجليزية",
-          "btf_credits_title": "امتنان وتقدير خاص",
-          "btf_credits_desc": "خالص التقدير والامتنان لمصممي خط <strong>بورنومالا (Bornomala)</strong> وخط <strong>تراديشونال أرابيك (Traditional Arabic)</strong>. تم ابتكار Bornomala Trio عبر دمج وموازنة هذين الخطين اليوميين الأساسيين مع الحروف اللاتينية بدقة، لتسهيل الطباعة والنشر متعدد اللغات دون أي تعارض في القياسات.",
-          "btf_btn_zip": "تحميل حزمة الخط كاملة (.zip)",
-          "btf_btn_regular": "الوزن العادي (.ttf)",
-          "btf_btn_bold": "الوزن العريض (.ttf)",
-          "btf_feat1_title": "تناغم ثلاث لغات في ملف واحد",
-          "btf_feat1_desc": "كتابة النصوص العربية والبنغالية والإنجليزية داخل نفس الفقرة بسلاسة دون الحاجة لتبديل الخط ودون أي تشوه بصري.",
-          "btf_feat2_title": "خط أساس وارتفاع متناسق تماماً",
-          "btf_feat2_desc": "ضبط دقيق للقياسات الرأسية يضمن عدم تداخل الحركات التشكيلية العربية مع علامات التشكيل البنغالية ودون أي قص للحروف.",
-          "btf_feat3_title": "وزنان متكاملان: عادي وعريض",
-          "btf_feat3_desc": "يتضمن الوزن العادي (400) لقراءة النصوص الممتدة، والوزن العريض (700) للعناوين والتركيز البصري القوي.",
-          "btf_feat4_title": "مثالي للنشر الإسلامي والأكاديمي",
-          "btf_feat4_desc": "مثالي لكتب ترجمات القرآن الكريم، ومجموعات الحديث النبوي، والمناهج التعليمية، والمنشورات ثنائية وثلاثية اللغة.",
-          "btf_feat5_title": "دعم كامل لكافة برامج التصميم",
-          "btf_feat5_desc": "توافق تام مع حزمة أدوبي (إليستريتور، إن ديزاين، فوتوشوب)، ووورد، وتطبيقات الهاتف وتنسيقات الويب الحديثة.",
-          "btf_feat6_title": "مجاني ومتاح للجميع",
-          "btf_feat6_desc": "متاح مجاناً لكافة الاستخدامات الشخصية والتجارية. متاح للتنزيل كملفات منفصلة أو كحزمة مضغوطة واحدة.",
-          "btf_live_preview_label": "معاينة حية للخط الموحد:"
-     }
+  "en": {
+    "header_sub": "Graphic Designer &bull; Automation Lover &bull; Tech Enthusiast &bull; Problem Solver<br>Blending purposeful visual design with smart workflow automation, creative thinking & practical technology.",
+    "nav_intro": "Intro",
+    "nav_work": "Showcase",
+    "nav_about": "About",
+    "nav_contact": "Contact",
+    "intro_title": "Intro",
+    "intro_text": "Assalamu Alaikum, I’m Amin—a graphic designer with a curiosity for technology and a passion for practical problem-solving. I enjoy turning creative ideas into meaningful designs, exploring useful tools, and automating repetitive tasks to make work simpler and more efficient. Welcome to my creative and technical space.",
+    "intro_pillars_heading": "<i class=\"icon fa-user-circle-o\"></i> My Dimensions & Core Focus",
+    "pillar_gd_title": "Graphic Designer",
+    "pillar_gd_desc": "Crafting purposeful visual identities, refined typography, and clean layouts built on balance, minimalism, and thoughtful aesthetics.",
+    "pillar_auto_title": "Automation Lover",
+    "pillar_auto_desc": "Passionate about automating repetitive tasks in any workflow. Building custom scripts and tools to eliminate mechanical grind and save valuable time.",
+    "pillar_tech_title": "Tech Enthusiast",
+    "pillar_tech_desc": "Passionate about exploring all facets of technology—computers, mobile ecosystems, hardware, software, modern tools, and system innovations.",
+    "pillar_ps_title": "Problem Solver",
+    "pillar_ps_desc": "Driven by a natural urge to dig deep into real-world problems and workflow bottlenecks in any domain, engineering clean and practical solutions.",
+    "pillar_ct_title": "Creative Thinker",
+    "pillar_ct_desc": "Merging aesthetic intuition with logical analysis. Looking beyond conventional methods to find smarter, more inventive ways to solve challenges.",
+    "pillar_pl_title": "Practical Learner",
+    "pillar_pl_desc": "A hands-on learner who believes the best way to master anything is through direct implementation, building functional tools, and continuous experimentation.",
+    "work_heading1": "Design Approach & Philosophy",
+    "work_p1": "For me, design is not merely about decorating a canvas; it is an <em>Amanah</em> (a trust) that demands integrity, sincerity, and purpose. I approach every project with the belief that visual communication should be meaningful, modest, and genuinely beneficial.",
+    "work_p2": "In a digital space often overwhelmed by excessive noise, I prioritize intentional simplicity. My creative process centers on thoughtful typography, balanced whitespace, and purposeful color harmony. Every line, curve, and layout choice is crafted to convey a clear message without compromising on ethical values or artistic elegance.",
+    "work_heading2": "Core Services & Capabilities",
+    "work_service1": "<strong>Brand Identity:</strong> Meaningful logos, cohesive color palettes, and visual systems built on balance and clarity.",
+    "work_service2": "<strong>Typography & Layout Design:</strong> Clean editorial layouts, Arabic/Latin typography integration, and print-ready compositions.",
+    "work_service3": "<strong>Digital & Social Media Creatives:</strong> Refined, eye-catching visual assets that maintain aesthetic poise and ethical standards.",
+    "work_service4": "<strong>Visual Concept Development:</strong> Transforming abstract ideas into structured, functional, and timeless visual assets.",
+    "work_title": "Showcase",
+    "showcase_intro": "Custom-built software utilities, Android mobile applications, workflow automation tools, and creative scripts. Browse projects side-by-side below.",
+    "showcase_tab_1": "1. Bangla Proofreader",
+    "showcase_tab_2": "2. Hifzul Quran App",
+    "showcase_tab_3": "3. PDFCreator.jsx",
+    "showcase_next_btn": "Next Project: PDFCreator.jsx",
+    "showcase_prev_btn": "Previous Project",
+    "showcase_next_tools_btn": "Next: Upcoming Tools",
+    "showcase_first_btn": "Back to First Project",
+    "slide_badge_1": "Project 1 of 5",
+    "slide_badge_2": "Project 2 of 5",
+    "slide_badge_3": "Project 3 of 5",
+    "showcase_badge_pipeline": "In Development",
+    "showcase_badge_more": "Workflow Tools",
+    "teaser_script1_title": "InDesign Book Formatter",
+    "teaser_script1_desc": "Automated book interior layout styler, footnote aligner, and master spread generator for editorial publishing.",
+    "teaser_script2_title": "Photoshop Batch Art Exporter",
+    "teaser_script2_desc": "Instant multi-format asset export with color profile conversion and smart tagging for social media & print.",
+    "teaser_note": "Have a custom repetitive design workflow you'd like automated? Feel free to reach out via Contact.",
+    "bp_badge_app": "AI Desktop App",
+    "bp_badge_version": "v1.7.0",
+    "bp_title": "Bangla Proofreader (বাংলা প্রুফরিডার)",
+    "bp_subtitle": "AI-Assisted Windows Desktop Utility for Bangla Proofreading, Bijoy-to-Unicode Conversion & Linguistic Correction",
+    "bp_btn_download": "Download Setup v1.7.0 (.exe)",
+    "bp_btn_github": "View on GitHub",
+    "caption_side_by_side": "Side-by-Side Review: Word-level difference comparison with synced scrolling",
+    "caption_inline_diff": "Inline Diff View: Color-coded differences with deletions and corrections",
+    "caption_changes_list": "Changes List: Interactive table of accepted and rejected suggestions",
+    "caption_dark_mode": "Dark Theme: Sleek, high-contrast dark UI for comfortable night work",
+    "caption_settings": "Settings Dialog: Theme mode, Gemini API key, and custom global hotkeys",
+    "caption_api_guide": "Free API Guide: Step-by-step instructions to get a 100% free Gemini API key",
+    "thumb_side_by_side": "Side-by-Side",
+    "thumb_inline_diff": "Inline Diff",
+    "thumb_changes_list": "Changes List",
+    "thumb_dark_mode": "Dark Mode",
+    "thumb_settings": "Settings",
+    "thumb_api_guide": "Free API Guide",
+    "bp_feat1_title": "Global Hotkey (Ctrl+Alt+B)",
+    "bp_feat1_desc": "Select text in Word, Illustrator, browser, or any app and trigger instant proofreading with a shortcut.",
+    "bp_feat2_title": "Auto Bijoy-to-Unicode",
+    "bp_feat2_desc": "Seamlessly converts legacy Bijoy (ANSI) text to Unicode upon pasting, saving time and manual conversion.",
+    "bp_feat3_title": "Arabic Script & Harkat Protection",
+    "bp_feat3_desc": "100% preserves Quranic verses, Hadith, and Islamic invocations with diacritics inside Bangla text.",
+    "bp_feat4_title": "BD Location Gazetteer",
+    "bp_feat4_desc": "Built-in verified database of all Bangladesh districts, upazilas, thanas, and unions for accurate spelling.",
+    "bp_feat5_title": "Selective Suggestions Control",
+    "bp_feat5_desc": "Easily choose which spelling corrections to accept or reject with individual checkboxes before replacing.",
+    "bp_feat6_title": "Direct Active App Replace",
+    "bp_feat6_desc": "'Replace in Active App' injects corrected text directly into Illustrator, Word, or any text editor with 1 click.",
+    "tech_stack_label": "Built With:",
+    "pdfc_badge_type": "Illustrator Script",
+    "pdfc_badge_protection": "Vector to Raster PDF",
+    "pdfc_badge_free": "Free Download",
+    "pdfc_title": "PDFCreator.jsx — Client Proof PDF Generator",
+    "pdfc_subtitle": "Automated Illustrator script to generate crisp, multi-page client proof PDFs while protecting raw vector source assets by flattening into high-res raster pages.",
+    "pdfc_usage_guide": "Illustrator Menu: <strong>File &gt; Scripts &gt; Other Script... &gt; PDFCreator.jsx</strong>",
+    "pdfc_btn_download": "Download PDFCreator.jsx",
+    "pdfc_feat1_title": "Vector Source Protection",
+    "pdfc_feat1_desc": "Flattens vector artwork into high-res raster pages so clients can clearly inspect proofs without ever extracting or stealing raw vector paths.",
+    "pdfc_feat2_title": "Multi-page Book & Artboard Support",
+    "pdfc_feat2_desc": "Seamlessly compiles single or multi-artboard books, brochures, and catalogs into a single, unified multi-page PDF in exact page order.",
+    "pdfc_feat3_title": "1-Click Full Automation",
+    "pdfc_feat3_desc": "Zero tedious manual steps: run the script from Illustrator, and it automatically executes export, sizing, and PDF compilation.",
+    "pdfc_feat4_title": "Silent Background Engine",
+    "pdfc_feat4_desc": "Custom binary PDF generator writes directly to disk without launching new Illustrator windows or slowing down your workflow.",
+    "pdfc_feat5_title": "Smart Output Location",
+    "pdfc_feat5_desc": "Automatically saves the generated PDF in the exact folder of your source .ai file using the document's original name.",
+    "pdfc_feat6_title": "Auto Temp Cleanup",
+    "pdfc_feat6_desc": "Instantly purges and deletes all intermediate raster cache files upon completion, leaving your computer clean and uncluttered.",
+    "showcase_coming_soon_title": "More Adobe Scripts & Automation Coming Soon",
+    "showcase_coming_soon_desc": "Custom productivity scripts for Adobe Photoshop, Illustrator & InDesign are currently being curated for this showcase.",
+    "about_title": "About",
+    "about_p1": "Assalamu Alaikum. I am a graphic designer, tech-driven developer, and automation creator. I view creativity not merely as a skill, but as an <em>Amanah</em> (a sacred trust) bound to sincerity, integrity, and purposeful benefit.",
+    "about_p2": "My journey began in visual design—drawn to refined typography, balanced whitespace, and purposeful minimalism. Yet through hands-on experience, I learned that creating beautiful visuals is not enough; the workflow itself must be simple, organized, and truly efficient.",
+    "about_p3": "This insight sparked my deep passion for technology and programming. I love exploring new technologies, getting to the root of problems to engineer practical solutions, and finding smarter ways to streamline daily tasks. Whether crafting custom scripts, simplifying file conversions, or building standalone software and automation tools, my core motivation remains singular: eliminating unnecessary friction so people's time and creativity can flourish.",
+    "contact_title": "Contact",
+    "label_name": "Name",
+    "label_email": "Email (Optional)",
+    "label_message": "Message",
+    "btn_send": "Contact on WhatsApp",
+    "btn_reset": "Reset",
+    "about_p4": "I believe the most effective way to learn is through hands-on application. Whenever I discover something new, I immediately put it to work in real-world scenarios. Design teaches me to think aesthetically, programming teaches me to analyze problems logically, and automation teaches me to accomplish tasks with greater intelligence.",
+    "about_p5": "To me, technology is not just a badge of modern life; it is an empowering medium to make human effort simpler. Be it an elegant design, an efficient script, or a tiny time-saving utility, I always seek the harmony between practical utility and creative craftsmanship.",
+    "about_p6": "My goal is never just to build things for the sake of building, but to create things that genuinely serve a purpose. Solutions that simplify complexity, automate repetitive grind, and allow people to focus on their authentic creative voice.",
+    "about_p7": "I am continuously learning, experimenting, and refining my craft. For I believe the true worth of knowledge lies not merely in what we know, but in how much genuine benefit we can bring to others.",
+    "showcase_tab_4": "4. Bornomala Trio Font",
+    "slide_badge_4": "Project 4 of 5",
+    "showcase_next_font_btn": "Next: Bornomala Trio Font",
+    "btf_badge_type": "Custom Multilingual Font",
+    "btf_badge_scripts": "Arabic • Bangla • English",
+    "btf_badge_weights": "Regular & Bold",
+    "btf_title": "Bornomala Trio — Multilingual Font (Arabic, Bangla, English)",
+    "btf_subtitle": "A unified tri-lingual typeface combining Arabic, Bengali, and English in a single synchronized baseline—available in both Regular and Bold weights for print, digital, and editorial publishing.",
+    "btf_specimen1_label": "Font Specimen: Regular & Bold Typography Display",
+    "btf_specimen2_label": "Font Specimen: Arabic, Bangla & English Composition",
+    "btf_credits_title": "Special Attribution & Gratitude",
+    "btf_credits_desc": "Heartfelt gratitude and credit to the creators of <strong>Bornomala</strong> and <strong>Traditional Arabic</strong> fonts. Bornomala Trio is crafted through the thoughtful fusion and metric alignment of these two timeless everyday typefaces with clean Latin typography, making multilingual publishing effortless.",
+    "btf_btn_zip": "Download Font Bundle (.zip)",
+    "btf_btn_regular": "Regular (.ttf)",
+    "btf_btn_bold": "Bold (.ttf)",
+    "btf_feat1_title": "3-in-1 Multilingual Harmony",
+    "btf_feat1_desc": "Seamlessly switch between Arabic, Bengali, and English inside the same sentence or paragraph without font replacement issues.",
+    "btf_feat2_title": "Synchronized Baseline & X-Height",
+    "btf_feat2_desc": "Carefully normalized vertical metrics ensure Arabic diacritics (harkat) and Bengali vowel marks (kar/fola) stay balanced without clipping.",
+    "btf_feat3_title": "Dual Weights: Regular & Bold",
+    "btf_feat3_desc": "Includes both 400 Regular for comfortable body reading and 700 Bold for strong, impactful headings and emphasis.",
+    "btf_feat4_title": "Ideal for Islamic & Academic Publishing",
+    "btf_feat4_desc": "Perfect for Quranic translations, Hadith collections, Madrasah textbooks, academic papers, and bilingual cultural publications.",
+    "btf_feat5_title": "Universal Software Support",
+    "btf_feat5_desc": "Fully compatible with Adobe InDesign, Illustrator, Photoshop, MS Word, mobile apps, and web @font-face CSS.",
+    "btf_feat6_title": "100% Free & Open Resource",
+    "btf_feat6_desc": "Available completely free for personal and commercial creative work. Download individual TTF files or the complete ZIP package.",
+    "btf_live_preview_label": "Live Multilingual Font Preview:",
+    "showcase_tab_5": "5. More Tools & Scripts",
+    "slide_badge_5": "Project 5 of 5",
+    "showcase_next_hq_btn": "Next: Hifzul Quran App",
+    "hq_badge_app": "Android App",
+    "hq_badge_version": "v1.0.0",
+    "hq_badge_offline": "100% Offline",
+    "hq_badge_adfree": "Ad-Free",
+    "hq_title": "Hifzul Quran (হিফজুল কুরআন) — 15-Line Nurani Mushaf & Hifz Tracker",
+    "hq_subtitle": "100% Ad-Free, fully offline 15-line Nurani Mushaf Android app designed for Huffaz and regular reciters, featuring Khatam Planner, evening streak reminders, and Google Drive cloud backup.",
+    "hq_caption_quran": "15-Line Traditional Nurani Mushaf & 3D Shading: Realistic book spine gradient indicating right vs left page",
+    "hq_caption_home": "Home Screen: Continue reading from last page, quick para selector, and 1-tap jump to frequent Surahs",
+    "hq_caption_goal": "Khatam Planner: Auto daily page calculator for 30/60/90 days or custom target with evening streak reminders",
+    "hq_caption_stats": "Progress & Analytics: Visual completion bar out of 610 pages, weekly reading activity chart, and lifetime stats",
+    "hq_caption_settings": "Google Drive Cloud Backup: 100% private zero-server auto backup & restore to your personal Google Drive",
+    "hq_caption_para": "30 Para & Page Navigator: Clean interactive grid to jump directly to any Para and internal page instantly",
+    "hq_thumb_quran": "Nurani Mushaf",
+    "hq_thumb_home": "Home Screen",
+    "hq_thumb_goal": "Khatam Goal",
+    "hq_thumb_stats": "Statistics",
+    "hq_thumb_settings": "Cloud Backup",
+    "hq_thumb_para": "Para Selector",
+    "hq_btn_download": "Download APK (127 MB)",
+    "hq_btn_website": "Visit App Website",
+    "hq_btn_github": "View on GitHub",
+    "hq_feat1_title": "15-Line Nurani Mushaf & 3D Shading",
+    "hq_feat1_desc": "Authentic 15-line subcontinent Nurani print with realistic spine gradient shading indicating whether a page is right or left.",
+    "hq_feat2_title": "100% Ad-Free Experience",
+    "hq_feat2_desc": "Zero commercial banners, popups, or video ads. Complete focus, serenity, and uninterrupted devotion during recitation.",
+    "hq_feat3_title": "Fully Offline Access",
+    "hq_feat3_desc": "All pages and core features remain stored inside your device after installation. Read anytime, anywhere with zero data connection.",
+    "hq_feat4_title": "Google Drive Cloud Backup",
+    "hq_feat4_desc": "No third-party server risks. Securely save your reading stats, bookmarks, and Khatam progress directly to your own Google Drive.",
+    "hq_feat5_title": "Khatam Planner & Streak Tracker",
+    "hq_feat5_desc": "Plan your Khatam in 30, 60, 90 days or custom schedule with automatic daily page counts and evening streak reminder alerts.",
+    "hq_feat6_title": "Voice Search & Instant Navigation",
+    "hq_feat6_desc": "Speak any Surah or verse name to jump straight to the exact page, plus an instant 30-Para and page dropdown navigator."
+  },
+  "bn": {
+    "header_sub": "গ্রাফিক ডিজাইনার &bull; অটোমেশনপ্রেমী &bull; টেক উৎসাহী &bull; প্রবলেম সলভার <br>উদ্দেশ্যপূর্ণ ভিজ্যুয়াল ডিজাইনের সাথে স্মার্ট অটোমেশন, ক্রিয়েটিভ থিংকিং ও কার্যকরী প্রযুক্তির মেলবন্ধন।",
+    "nav_intro": "পরিচিতি",
+    "nav_work": "শোকেস",
+    "nav_about": "সম্পর্কে",
+    "nav_contact": "যোগাযোগ",
+    "intro_title": "পরিচিতি",
+    "intro_text": "আসসালামু আলাইকুম, আমি আমিন—একজন গ্রাফিক ডিজাইনার, প্রযুক্তিপ্রেমী ও বাস্তব সমস্যার কার্যকর সমাধান খুঁজতে আগ্রহী একজন মানুষ। সৃজনশীল ভাবনাকে ডিজাইনে রূপ দেওয়ার পাশাপাশি নতুন প্রযুক্তি ঘাঁটাঘাঁটি, প্রয়োজনীয় টুলস তৈরি এবং পুনরাবৃত্তিমূলক কাজ অটোমেট করতে ভালোবাসি। আমার সৃজনশীলতা ও প্রযুক্তির জগতে আপনাকে স্বাগতম।",
+    "intro_pillars_heading": "<i class=\"icon fa-user-circle-o\"></i> আমার পরিচয় ও দক্ষতার পরিধি",
+    "pillar_gd_title": "গ্রাফিক ডিজাইনার",
+    "pillar_gd_desc": "মার্জিত টাইপোগ্রাফি, নিখুঁত স্পেসিং এবং পরিচ্ছন্ন নান্দনিকতার সমন্বয়ে অর্থপূর্ণ ভিজ্যুয়াল ব্র্যান্ডিং ও এডিটোরিয়াল ডিজাইন তৈরি করি।",
+    "pillar_auto_title": "অটোমেশনপ্রেমী",
+    "pillar_auto_desc": "যেকোনো ধরনের একঘেয়ে ও পুনরাবৃত্তিমূলক কাজ অটোমেট করতে ভালোবাসি। স্ক্রিপ্ট ও নিজস্ব টুলস তৈরির মাধ্যমে কাজের জটিলতা দূর করে সময় ও শ্রম বাঁচাই।",
+    "pillar_tech_title": "প্রযুক্তিপ্রেমী",
+    "pillar_tech_desc": "কম্পিউটার, মোবাইল, হার্ডওয়্যার ও সফটওয়্যার—প্রযুক্তির যেকোনো নতুন উদ্ভাবন ও টুলস নিয়ে ঘাঁটাঘাঁটি ও গবেষণা করতে আমি দারুণ উৎসাহী।",
+    "pillar_ps_title": "প্রবলেম সলভার",
+    "pillar_ps_desc": "যেকোনো কাজের বাস্তব সমস্যা ও চ্যালেঞ্জের গভীরে গিয়ে কার্যকর ও বাস্তবসম্মত সমাধান খুঁজে বের করা আমার স্বভাবজাত আনন্দ।",
+    "pillar_ct_title": "ক্রিয়েটিভ থিংকার",
+    "pillar_ct_desc": "সমস্যাকে শুধু গতানুগতিকভাবে না দেখে নান্দনিক অনুভূতি ও যৌক্তিক বিশ্লেষণের সমন্বয়ে নতুন উপায়ে কার্যকরী সমাধানের পথ খুঁজি।",
+    "pillar_pl_title": "প্র্যাক্টিক্যাল লার্নার",
+    "pillar_pl_desc": "নতুন যা-ই শিখি, তা সরাসরি নিজের বাস্তব কাজে প্রয়োগে বিশ্বাসী। হাতে-কলমে কাজ করা ও পরীক্ষা-নিরীক্ষার মাধ্যমেই আমার দক্ষতার বিকাশ ঘটে।",
+    "work_heading1": "ডিজাইন দর্শন ও দৃষ্টিভঙ্গি",
+    "work_p1": "আমার কাছে ডিজাইন কেবল ক্যানভাস সাজানো নয়; এটি একটি <em>আমানত</em> যা সততা, আন্তরিকতা ও উদ্দেশ্যের দাবি রাখে। আমি বিশ্বাস করি ভিজ্যুয়াল যোগাযোগ হওয়া উচিত অর্থপূর্ণ ও উপকারী।",
+    "work_p2": "ডিজিটাল দুনিয়ার কোলাহলে আমি সরলতাকে প্রাধান্য দিই। মার্জিত টাইপোগ্রাফি, ব্যালান্সড স্পেসিং এবং কালার হারমোনির মাধ্যমে নৈতিক মান ঠিক রেখে কাজ তৈরি করি।",
+    "work_heading2": "প্রধান সেবাসমূহ",
+    "work_service1": "<strong>ব্র্যান্ড আইডেন্টিটি:</strong> অর্থপূর্ণ লোগো এবং সুবিন্যস্ত কালার প্যালেট তৈরি।",
+    "work_service2": "<strong>টাইপোগ্রাফি ও লেআউট:</strong> আরবি ও ইংরেজি টাইপোগ্রাফির সমন্বয়ে পরিচ্ছন্ন প্রিন্ট ডিজাইন।",
+    "work_service3": "<strong>ডিজিটাল ও সোশ্যাল ক্রিয়েটিভস:</strong> মার্জিত এবং দৃষ্টিনন্দন সোশ্যাল মিডিয়া ভিজ্যুয়াল।",
+    "work_service4": "<strong>কনসেপ্ট ডেভেলপমেন্ট:</strong> আইডিয়াকে সময়োপযোগী ও কার্যকরী ডিজাইনে রূপান্তর।",
+    "work_title": "শোকেস",
+    "showcase_intro": "আমার নিজের তৈরি সফটওয়্যার ইউটিলিটি, এন্ড্রয়েড মোবাইল অ্যাপস, ক্রিয়েটিভ অটোমেশন স্ক্রিপ্ট এবং ডিজাইনার ওয়ার্কফ্লো টুলস। স্লাইড করে প্রজেক্টগুলো দেখুন।",
+    "showcase_tab_1": "১. বাংলা প্রুফরিডার",
+    "showcase_tab_2": "২. হিফজুল কুরআন",
+    "showcase_tab_3": "৩. PDFCreator.jsx",
+    "showcase_next_btn": "পরবর্তী প্রজেক্ট: PDFCreator.jsx",
+    "showcase_prev_btn": "পূর্ববর্তী প্রজেক্ট",
+    "showcase_next_tools_btn": "পরবর্তী: নতুন টুলস",
+    "showcase_first_btn": "প্রথম প্রজেক্টে ফিরুন",
+    "slide_badge_1": "প্রজেক্ট ১ / ৫",
+    "slide_badge_2": "প্রজেক্ট ২ / ৫",
+    "slide_badge_3": "প্রজেক্ট ৩ / ৫",
+    "showcase_badge_pipeline": "ডেভেলপমেন্ট চলমান",
+    "showcase_badge_more": "ওয়ার্কফ্লো টুলস",
+    "teaser_script1_title": "ইনডিজাইন বুক ফরম্যাটার",
+    "teaser_script1_desc": "বই বা প্রকাশনার অভ্যন্তরীণ লেআউট, পাদটীকা (ফুটনোট) অ্যালাইনমেন্ট ও মাস্টার স্প্রেড স্বয়ংক্রিয়ভাবে সাজানোর স্ক্রিপ্ট।",
+    "teaser_script2_title": "ফটোশপ ব্যাচ আর্ট এক্সপোর্টার",
+    "teaser_script2_desc": "সোশ্যাল মিডিয়া ও প্রিন্টের জন্য এক ক্লিকে বিভিন্ন ফরম্যাটে ছবি এক্সপোর্ট ও কালার প্রোফাইল রূপান্তর টুল।",
+    "teaser_note": "আপনার কাজের কোনো একঘেয়ে বা দীর্ঘ ধাপ স্বয়ংক্রিয় করতে চাইলে সরাসরি যোগাযোগের মাধ্যমে জানাতে পারেন।",
+    "bp_badge_app": "এআই ডেস্কটপ অ্যাপ্লিকেশন",
+    "bp_badge_version": "ভার্সন ১.৭.০",
+    "bp_title": "বাংলা প্রুফরিডার (Bangla Proofreader)",
+    "bp_subtitle": "সিস্টেম-ওয়াইড গ্লোবাল শর্টকাট, স্বয়ংক্রিয় বিজয়-ইউনিকোড কনভার্টার, আরবি হরকত সুরক্ষা ও এআই-সহায়ক আধুনিক বাংলা প্রুফরিডার",
+    "bp_btn_download": "ইনস্টলার ডাউনলোড v1.7.0 (.exe)",
+    "bp_btn_github": "গিটহাবে সোর্স কোড দেখুন",
+    "caption_side_by_side": "পাশাপাশি তুলনা: ভুল ও শুদ্ধ শব্দের কালার-কোডেড ভিজ্যুয়াল পার্থক্য এবং সিঙ্ক্রোনাইজড স্ক্রলিং",
+    "caption_inline_diff": "ইনলাইন পার্থক্য: কাটা দাগ ও সবুজ রঙে টেক্সটের অভ্যন্তরীণ পরিবর্তনের ভিউ",
+    "caption_changes_list": "পরিবর্তন তালিকা: প্রতিটি সংশোধনের বিস্তারিত টেবিল এবং চেকমার্ক অপশন",
+    "caption_dark_mode": "ডার্ক মোড: রাতে বা দীর্ঘ সময় কাজের সুবিধার্থে আকর্ষণীয় ডার্ক ইন্টারফেস",
+    "caption_settings": "সেটিংস ডায়ালগ: থিম পরিবর্তন, জেমিনি এপিআই কি ও কাস্টম গ্লোবাল শর্টকাট কনফিগারেশন",
+    "caption_api_guide": "ফ্রি এপিআই গাইড: সম্পূর্ণ বিনামূল্যে ব্যক্তিগত Gemini API Key নেওয়ার সহজ ৫ ধাপ",
+    "thumb_side_by_side": "পাশাপাশি তুলনা",
+    "thumb_inline_diff": "ইনলাইন ভিউ",
+    "thumb_changes_list": "পরিবর্তন তালিকা",
+    "thumb_dark_mode": "ডার্ক মোড",
+    "thumb_settings": "সেটিংস",
+    "thumb_api_guide": "এপিআই গাইড",
+    "bp_feat1_title": "সিস্টেম-ওয়াইড গ্লোবাল শর্টকাট",
+    "bp_feat1_desc": "যেকোনো সফটওয়্যার (Word, Illustrator, ব্রাউজার) থেকে লেখা সিলেক্ট করে শর্টকাট চাপলেই নিমেষেই প্রুফরিডার চালু হয়।",
+    "bp_feat2_title": "অটো বিজয়-টু-ইউনিকোড কনভার্সন",
+    "bp_feat2_desc": "বিজয় (SutonnyMJ/ANSI) টেক্সট পেস্ট করার সাথে সাথে স্বয়ংক্রিয়ভাবে নির্ভুল ইউনিকোডে রূপান্তর সম্পন্ন হয়।",
+    "bp_feat3_title": "আরবি টেক্সট ও হরকত সুরক্ষা",
+    "bp_feat3_desc": "বাংলা লেখার ভেতরে থাকা কুরআনের আয়াত, হাদিস বা আরবি দোয়া ও হরকত শতভাগ অবিকৃত ও সুরক্ষিত রাখে।",
+    "bp_feat4_title": "বাংলাদেশের স্থাননাম অভিধান",
+    "bp_feat4_desc": "বাংলাদেশের জেলা, উপজেলা, থানা ও ইউনিয়নের সঠিক বানানের সমন্বিত ডেটাবেস ভ্যালিডেশন।",
+    "bp_feat5_title": "পছন্দমাফিক চেকমার্ক দিয়ে নির্বাচন",
+    "bp_feat5_desc": "প্রস্তাবিত সংশোধনীগুলোর মধ্য থেকে কোনটি গ্রহণ করবেন আর কোনটি বর্জন করবেন, তা চেকমার্ক দিয়ে সহজে বেছে নেওয়ার পূর্ণ স্বাধীনতা।",
+    "bp_feat6_title": "Active App এ সরাসরি ১-ক্লিকে প্রতিস্থাপন",
+    "bp_feat6_desc": "'Replace in Active App' বাটনে ক্লিক করলেই সরাসরি এডোবি ইলাস্ট্রেটর, ওয়ার্ড বা যেকোনো চলমান অ্যাপে শুদ্ধ লেখা পেস্ট হয়ে যায়।",
+    "tech_stack_label": "ব্যবহৃত প্রযুক্তি:",
+    "pdfc_badge_type": "ইলাস্ট্রেটর স্ক্রিপ্ট",
+    "pdfc_badge_protection": "ভেক্টর টু রাস্টার পিডিএফ",
+    "pdfc_badge_free": "ফ্রি ডাউনলোড",
+    "pdfc_title": "PDFCreator.jsx — ক্লায়েন্ট প্রুফ ও সোর্স প্রোটেকশন পিডিএফ স্ক্রিপ্ট",
+    "pdfc_subtitle": "ভেক্টর সোর্স ফাইল অক্ষুণ্ণ রেখে বই বা যে কোনো মাল্টি-পেজ .ai ফাইল থেকে ক্লায়েন্ট প্রুফের জন্য এক ক্লিকে হাই-রেজোলিউশন রাস্টার পিডিএফ তৈরির অটোমেশন স্ক্রিপ্ট।",
+    "pdfc_usage_guide": "ইলাস্ট্রেটর মেনু: <strong>File &gt; Scripts &gt; Other Script... &gt; PDFCreator.jsx</strong>",
+    "pdfc_btn_download": "PDFCreator.jsx ডাউনলোড",
+    "pdfc_feat1_title": "ভেক্টর সোর্স ফাইল সুরক্ষা",
+    "pdfc_feat1_desc": "ডিজাইনকে হাই-রেজোলিউশন রাস্টার পেজে রূপান্তর করে পিডিএফ তৈরি করে, ফলে ক্লায়েন্ট নিখুঁত প্রুফ দেখতে পেলেও মূল ভেক্টর উপাদান আলাদা করতে পারে না।",
+    "pdfc_feat2_title": "মাল্টি-পেজ বই ও আর্টবোর্ড সাপোর্ট",
+    "pdfc_feat2_desc": "বই, ব্রোশিউর বা ক্যাটালগের সবকয়টি আর্টবোর্ডকে পৃষ্ঠাক্রম অনুসারে স্বয়ংক্রিয়ভাবে একটি সুবিন্যস্ত মাল্টি-পেজ পিডিএফে সাজিয়ে তোলে।",
+    "pdfc_feat3_title": "১-ক্লিকে সম্পূর্ণ অটোমেশন",
+    "pdfc_feat3_desc": "কোনো জটিল বা দীর্ঘ ধাপ নেই—শুধু স্ক্রিপ্টটি রান করলেই স্বয়ংক্রিয়ভাবে এক্সপোর্ট, পেজ সাইজিং ও পিডিএফ কম্পাইলেশন সম্পন্ন হয়।",
+    "pdfc_feat4_title": "সাইলেন্ট ব্যাকগ্রাউন্ড ইঞ্জিন",
+    "pdfc_feat4_desc": "কাস্টম বাইনারি ইঞ্জিন দিয়ে সরাসরি ডিস্কে পিডিএফ রাইট করে; কোনো বাড়তি উইন্ডো খোলে না এবং কাজের গতিশীলতা বজায় রাখে।",
+    "pdfc_feat5_title": "স্মার্ট লোকেশনে সেভ",
+    "pdfc_feat5_desc": "মূল .ai ফাইলের নামানুসারে একই ফোল্ডারে স্বয়ংক্রিয়ভাবে পিডিএফটি সেভ হয়, ফলে ফাইল খুঁজতে ঝামেলা পোহাতে হয় না।",
+    "pdfc_feat6_title": "অটো টেম্প ফাইল ক্লিনআপ",
+    "pdfc_feat6_desc": "পিডিএফ প্রস্তুত হওয়ার সাথে সাথে সকল মধ্যবর্তী ক্যাশ ও টেম্পোরারি ছবি নিজে থেকেই ডিলিট করে ড্রাইভ পরিচ্ছন্ন রাখে।",
+    "showcase_coming_soon_title": "খুব শীঘ্রই আরও নতুন এডোবি স্ক্রিপ্ট যুক্ত হচ্ছে",
+    "showcase_coming_soon_desc": "আমার তৈরি অন্যান্য এডোবি ফটোশপ, ইলাস্ট্রেটর ও ইনডিজাইন অটোমেশন স্ক্রিপ্টগুলো খুব শীঘ্রই এই শোকেসে সাজানো হবে।",
+    "about_title": "সম্পর্কে",
+    "about_p1": "আসসালামু আলাইকুম। আমি একজন গ্রাফিক ডিজাইনার, প্রযুক্তিপ্রেমী ডেভেলপার এবং অটোমেশন নির্মাতা। সৃজনশীলতাকে আমি শুধু একটি দক্ষতা হিসেবে দেখি না; বরং সততা, আন্তরিকতা ও কল্যাণকর উদ্দেশ্যের সঙ্গে যুক্ত একটি আমানত হিসেবে বিবেচনা করি।",
+    "about_p2": "আমার আগ্রহের শুরু ভিজ্যুয়াল ডিজাইন থেকে—মার্জিত টাইপোগ্রাফি, নিখুঁত স্পেসিং এবং পরিচ্ছন্ন নান্দনিকতার প্রতি ভালো লাগা থেকেই। তবে কাজ করতে গিয়ে বুঝেছি, শুধু সুন্দর কিছু তৈরি করাই যথেষ্ট নয়; কাজের প্রক্রিয়াটিও হওয়া উচিত সহজ, সুশৃঙ্খল ও কার্যকর।",
+    "about_p3": "এই ভাবনা থেকেই প্রযুক্তি ও প্রোগ্রামিংয়ের প্রতি আমার আগ্রহ তৈরি হয়েছে। আমি নতুন প্রযুক্তি জানতে ভালোবাসি, সমস্যার গভীরে গিয়ে তার বাস্তবসম্মত সমাধান খুঁজতে পছন্দ করি এবং প্রতিদিনের কাজকে আরও সহজ করার উপায় খুঁজি। স্ক্রিপ্ট তৈরি, ফাইল কনভার্সন প্রক্রিয়া সহজ করা কিংবা নিজস্ব সফটওয়্যার ও অটোমেশন টুল তৈরির প্রচেষ্টা—সবকিছুর পেছনে আমার মূল প্রেরণা একটাই: অপ্রয়োজনীয় পরিশ্রম কমিয়ে মানুষের সময় ও সৃজনশীলতাকে আরও মূল্যবান করে তোলা।",
+    "contact_title": "যোগাযোগ",
+    "label_name": "নাম",
+    "label_email": "ইমেইল (ঐচ্ছিক)",
+    "label_message": "বার্তা",
+    "btn_send": "হোয়াটসঅ্যাপে মেসেজ পাঠান",
+    "btn_reset": "রিসেট",
+    "about_p4": "আমি বিশ্বাস করি, শেখার সবচেয়ে কার্যকর উপায় হলো বাস্তবে প্রয়োগ করা। তাই নতুন কিছু শেখার পাশাপাশি সেটিকে নিজের কাজে ব্যবহারযোগ্য করে তুলতে চেষ্টা করি। ডিজাইন আমাকে নান্দনিকভাবে চিন্তা করতে শেখায়, প্রোগ্রামিং শেখায় সমস্যাকে যৌক্তিকভাবে বিশ্লেষণ করতে, আর অটোমেশন শেখায় একই কাজ আরও বুদ্ধিমত্তার সঙ্গে সম্পন্ন করতে।",
+    "about_p5": "আমার কাছে প্রযুক্তি শুধু আধুনিকতার প্রতীক নয়; এটি মানুষের কাজ সহজ করার একটি মাধ্যম। একটি সুন্দর ডিজাইন, কার্যকর স্ক্রিপ্ট কিংবা সময় বাঁচানো ছোট্ট কোনো টুল—প্রতিটি সৃষ্টির মধ্যেই আমি ব্যবহারিক উপযোগিতা ও সৃজনশীলতার সমন্বয় খুঁজি।",
+    "about_p6": "আমার লক্ষ্য শুধু কিছু তৈরি করা নয়; বরং এমন কিছু তৈরি করা, যা সত্যিকার অর্থে কাজে আসে। এমন সমাধান, যা জটিলতাকে সরল করে, পুনরাবৃত্তিমূলক কাজকে স্বয়ংক্রিয় করে এবং মানুষকে তার প্রকৃত সৃজনশীলতায় মনোযোগ দেওয়ার সুযোগ করে দেয়।",
+    "about_p7": "আমি এখনও শিখছি, পরীক্ষা করছি এবং প্রতিনিয়ত নিজেকে উন্নত করার চেষ্টা করছি। কারণ আমার বিশ্বাস, দক্ষতার প্রকৃত মূল্য শুধু আমরা কী জানি, তার মধ্যে নয়—আমাদের জ্ঞান দিয়ে কতটা উপকার করা সম্ভব, তার মধ্যেই নিহিত।",
+    "showcase_tab_4": "৪. বর্ণমালা ট্রায়ো",
+    "slide_badge_4": "প্রজেক্ট ৪ / ৫",
+    "showcase_next_font_btn": "পরবর্তী: বর্ণমালা ট্রায়ো ফন্ট",
+    "btf_badge_type": "কাস্টম মাল্টিলিঙ্গুয়াল ফন্ট",
+    "btf_badge_scripts": "আরবি • বাংলা • ইংরেজি",
+    "btf_badge_weights": "রেগুলার ও বোল্ড",
+    "btf_title": "বর্ণমালা ট্রায়ো (Bornomala Trio) — ত্রিভাষিক কাস্টম ফন্ট",
+    "btf_subtitle": "আরবি, বাংলা ও ইংরেজি—এই তিনটি ভাষার নিখুঁত সমন্বয়ে তৈরি বিশেষ টাইপফেস, যেখানে একই বেসলাইনে তিনটি স্ক্রিপ্ট সাবলীলভাবে কাজ করে। রেগুলার ও বোল্ড উভয় ওজনে সম্পূর্ণ ফ্রিতে উপলব্ধ।",
+    "btf_specimen1_label": "ফন্ট নমুনা ১: রেগুলার ও বোল্ড টাইপোগ্রাফি প্রিভিউ",
+    "btf_specimen2_label": "ফন্ট নমুনা ২: আরবি, বাংলা ও ইংরেজি সমন্বিত টেক্সট",
+    "btf_credits_title": "বিশেষ কৃতজ্ঞতা ও স্বীকৃতি",
+    "btf_credits_desc": "বিশেষ কৃতজ্ঞতা <strong>'বর্নমালা' (Bornomala)</strong> এবং <strong>'ট্রেডিশনাল অ্যারাবিক' (Traditional Arabic)</strong> ফন্টের সম্মানিত নির্মাতাদের প্রতি। দৈনন্দিন জীবনে সর্বাধিক ব্যবহৃত এই দুটি ক্লাসিক ফন্টের চমৎকার কম্বিনেশনে এবং একই সাথে ইংরেজিকে নিখুঁত বেসলাইনে মিলিয়ে 'বর্ণমালা ট্রায়ো' তৈরি করা হয়েছে, যাতে একই ডকুমেন্টে তিনটি ভাষা স্বাচ্ছন্দ্যে ব্যবহার করা যায়।",
+    "btf_btn_zip": "ফন্ট বান্ডল ডাউনলোড (.zip)",
+    "btf_btn_regular": "রেগুলার (.ttf)",
+    "btf_btn_bold": "বোল্ড (.ttf)",
+    "btf_feat1_title": "৩টি ভাষার সহজ মেলবন্ধন",
+    "btf_feat1_desc": "একই অনুচ্ছেদ বা বাক্যের ভেতর আরবি, বাংলা ও ইংরেজি কোনো ফন্ট পরিবর্তন বা সাইজের অমিল ছাড়াই একসাথে অনায়াসে লেখা যায়।",
+    "btf_feat2_title": "সুষম বেসলাইন ও নিখুঁত অনুপাত",
+    "btf_feat2_desc": "আরবি হরকত এবং বাংলার কার ও যুক্তবর্ণের উচ্চতা এমনভাবে পরিমাপ করা হয়েছে যেন কোনো লেখা কেটে না যায় বা অসমান না দেখায়।",
+    "btf_feat3_title": "রেগুলার ও বোল্ড দুই ভার্সন",
+    "btf_feat3_desc": "স্বাচ্ছন্দ্যে দীর্ঘ পড়ার জন্য রেগুলার (৪০০) এবং স্পষ্ট ও আকর্ষণীয় শিরোনাম তৈরির জন্য বোল্ড (৭০০) উভয় ওজন রয়েছে।",
+    "btf_feat4_title": "বই ও প্রকাশনায় সর্বোত্তম ব্যবহার",
+    "btf_feat4_desc": "কুরআনের অনুবাদ, হাদিস সংকলন, ইসলামি কিতাব, মাদ্রাসা ও স্কুল টেক্সটবুক এবং প্রকাশনার কাজে ব্যবহারের জন্য আদর্শ।",
+    "btf_feat5_title": "সকল সফটওয়্যারে কাজ করে",
+    "btf_feat5_desc": "এডোবি ইনডিজাইন, ইলাস্ট্রেটর, ফটোশপ, মাইক্রোসফট ওয়ার্ড এবং ওয়েব ও মোবাইল সিস্টেমে নির্বিঘ্নে সাপোর্ট করে।",
+    "btf_feat6_title": "সম্পূর্ণ বিনামূল্যে উন্মুক্ত",
+    "btf_feat6_desc": "ব্যক্তিগত ও বাণিজ্যিক সব ধরনের কাজের জন্য সম্পূর্ণ বিনামূল্যে ডাউনলোড করে ব্যবহার করার উন্মুক্ত সুযোগ।",
+    "btf_live_preview_label": "লাইভ ফন্ট প্রিভিউ (বাংলা • আরবি • ইংরেজি):",
+    "showcase_tab_5": "৫. নতুন স্ক্রিপ্ট ও টুলস",
+    "slide_badge_5": "প্রজেক্ট ৫ / ৫",
+    "showcase_next_hq_btn": "পরবর্তী প্রজেক্ট: হিফজুল কুরআন",
+    "hq_badge_app": "এন্ড্রয়েড অ্যাপ",
+    "hq_badge_version": "ভার্সন ১.০.০",
+    "hq_badge_offline": "১০০% অফলাইন",
+    "hq_badge_adfree": "বিজ্ঞাপনমুক্ত",
+    "hq_title": "হিফজুল কুরআন (Hifzul Quran) — ১৫ লাইনের নূরানী মুসহাফ ও হিফজ ট্র্যাকার",
+    "hq_subtitle": "হাফেজ ও তিলাওয়াতকারীদের জন্য ১০০% বিজ্ঞাপনমুক্ত, সম্পূর্ণ অফলাইন ১৫ লাইনের নূরানী মুসহাফ, খতম প্ল্যানার, স্ট্রিক রিমাইন্ডার ও গুগল ড্রাইভ ক্লাউড ব্যাকআপ সুবিশাল এন্ড্রয়েড অ্যাপ।",
+    "hq_caption_quran": "১৫ লাইনের ঐতিহ্যবাহী নূরানী মুসহাফ ও ৩ডি শেডিং: বাস্তব বইয়ের খাঁজের সূক্ষ্ম গ্রেডিয়েন্ট শেড যা ডান বা বাম পৃষ্ঠা চিনতে সহায়তা করে",
+    "hq_caption_home": "হোম স্ক্রিন: সর্বশেষ পঠিত পৃষ্ঠা, এক ক্লিকে পড়া চালিয়ে যাওয়া এবং নিয়মিত পঠিত সূরায় দ্রুত জাম্প",
+    "hq_caption_goal": "খতম প্ল্যানার: ৩০, ৬০, ৯০ দিন বা কাস্টম সময়ে কুরআন খতমের স্বয়ংক্রিয় পৃষ্ঠা হিসাব ও সন্ধ্যায় স্ট্রিক রিমাইন্ডার",
+    "hq_caption_stats": "অগ্রগতি ও অ্যানালিটিক্স: ৬১০ পৃষ্ঠার মধ্যে বর্তমান অবস্থান, সাপ্তাহিক তিলাওয়াত চার্ট ও সর্বমোট খতম হিসেব",
+    "hq_caption_settings": "গুগল ড্রাইভ ক্লাউড ব্যাকআপ: কোনো থার্ড-পার্টি সার্ভার ছাড়াই ব্যক্তিগত গুগল ড্রাইভে নিরাপদ ডেটা ব্যাকআপ ও রিস্টোর",
+    "hq_caption_para": "৩০ পারা ও পৃষ্ঠা নেভিগেটর: পরিচ্ছন্ন গ্রিড থেকে যেকোনো পারা ও পারার পৃষ্ঠা নম্বরে তাৎক্ষণিক জাম্প",
+    "hq_thumb_quran": "নূরানী মুসহাফ",
+    "hq_thumb_home": "হোম স্ক্রিন",
+    "hq_thumb_goal": "খতম লক্ষ্য",
+    "hq_thumb_stats": "পরিসংখ্যান",
+    "hq_thumb_settings": "ক্লাউড ব্যাকআপ",
+    "hq_thumb_para": "পারা সিলেক্টর",
+    "hq_btn_download": "ডাউনলোড APK (১২৭ MB)",
+    "hq_btn_website": "অ্যাপের ওয়েবসাইট দেখুন",
+    "hq_btn_github": "গিটহাবে সোর্স কোড দেখুন",
+    "hq_feat1_title": "১৫ লাইনের নূরানী মুসহাফ ও ৩ডি শেডিং",
+    "hq_feat1_desc": "উপমহাদেশের হাফেজদের চেনা ও অভ্যস্ত ১৫ লাইনের নূরানী পাতা। বাস্তব বইয়ের খাঁজের সূক্ষ্ম গ্রেডিয়েন্ট শেড দেখে বোঝা যায় পৃষ্ঠাটি ডান নাকি বাম পাশের।",
+    "hq_feat2_title": "১০০% বিজ্ঞাপনমুক্ত ও পবিত্র",
+    "hq_feat2_desc": "অ্যাপে কোনো কমার্শিয়াল ব্যানার, পপ-আপ বা ভিডিও বিজ্ঞাপন নেই। তিলাওয়াত ও যিকিরে সম্পূর্ণ মনোযোগ বজায় থাকে।",
+    "hq_feat3_title": "সম্পূর্ণ অফলাইন সুবিধা",
+    "hq_feat3_desc": "একবার ইনস্টল করলেই সব পাতা ও ফিচার মোবাইলের ভেতর সংরক্ষিত থাকে। কোনো ইন্টারনেট ডাটা প্যাক ছাড়াই পড়া যায়।",
+    "hq_feat4_title": "গুগল ড্রাইভে অটো ক্লাউড ব্যাকআপ",
+    "hq_feat4_desc": "কোনো থার্ড-পার্টি সার্ভার নয়; এক ক্লিকে সম্পূর্ণ তিলাওয়াত হিসেব আপনার নিজস্ব গুগল ড্রাইভে সংরক্ষণ ও নতুন ফোনে রিস্টোর করুন।",
+    "hq_feat5_title": "খতম প্ল্যানার ও স্ট্রিক রিমাইন্ডার",
+    "hq_feat5_desc": "১ মাস, ২ মাস বা কাস্টম দিনে খতম করার দৈনিক পৃষ্ঠা হিসাব। মাগরিবের পর সন্ধ্যার স্ট্রিক রিমাইন্ডার যাতে আমল সচল থাকে।",
+    "hq_feat6_title": "ভয়েস সার্চ ও তাৎক্ষণিক নেভিগেশন",
+    "hq_feat6_desc": "মুখে যেকোনো আয়াত বা সূরার নাম বললেই দ্রুত সেই পৃষ্ঠায় চলে যাওয়ার সুবিধা এবং ৩০ পারার সরাসরি ড্রপডাউন সিলেক্টর।"
+  },
+  "ar": {
+    "header_sub": "مصمم جرافيك &bull; شغوف بالأتمتة &bull; مهتم بالتقنية &bull; حلّال للمشكلات <br>دمج التصميم البصري الهادف مع أتمتة الأعمال، والتفكير الإبداعي والحلول التقنية المبتكرة.",
+    "nav_intro": "مقدمة",
+    "nav_work": "معرض الأعمال",
+    "nav_about": "عنّي",
+    "nav_contact": "تواصل",
+    "intro_title": "مقدمة",
+    "intro_text": "السلام عليكم، أنا أمين، مصمم جرافيك شغوف بالتقنية وإيجاد الحلول العملية. أستمتع بتحويل الأفكار الإبداعية إلى تصاميم هادفة، واستكشاف الأدوات المفيدة، وأتمتة المهام المتكررة لجعل العمل أبسط وأكثر كفاءة. أهلاً بكم في مساحتي الإبداعية والتقنية.",
+    "intro_pillars_heading": "<i class=\"icon fa-user-circle-o\"></i> مجالات تركيزي وخبراتي المتكاملة",
+    "pillar_gd_title": "مصمم جرافيك",
+    "pillar_gd_desc": "صناعة هويات بصرية هادفة وتيبوغرافيا متوازنة وتخطيطات نقية قائمة على البساطة والجماليات المدروسة.",
+    "pillar_auto_title": "شغوف بالأتمتة",
+    "pillar_auto_desc": "شغوف بأتمتة المهام الروتينية المتكررة في أي مسار عمل. بناء برمجيات وأدوات مخصصة لتوفير الوقت والجهد وتسهيل الإنجاز.",
+    "pillar_tech_title": "مهتم بالتقنية",
+    "pillar_tech_desc": "شغوف باستكشاف كافة أبعاد التقنية — من أجهزة الكمبيوتر والهواتف الذكية، إلى العتاد والبرمجيات وأحدث الأدوات الرقمية.",
+    "pillar_ps_title": "حلّال للمشكلات",
+    "pillar_ps_desc": "مدفوع بشغف فطري للتعمق في المشكلات العملية وعقبات العمل في أي مجال، وابتكار حلول واقعية وذكية لمعالجتها.",
+    "pillar_ct_title": "مفكر إبداعي",
+    "pillar_ct_desc": "الجمع بين الحدس الفني والتحليل المنطقي. التفكير خارج الأطر التقليدية لابتكار طرق أكثر ذكاءً وفاعلية لمواجهة التحديات.",
+    "pillar_pl_title": "متعلّم تطبيقي",
+    "pillar_pl_desc": "متعلم عملي يؤمن بأن أفضل طريقة لاكتساب المعرفة هي التطبيق المباشر، وبناء أدوات وظيفية، والتجربة والتحسين المستمر.",
+    "work_heading1": "نهج وفلسفة التصميم",
+    "work_p1": "بالنسبة لي، التصميم ليس مجرد تزيين؛ بل هو <em>أمانة</em> تتطلب النزاهة والإخلاص والهدف. أسعى لتقديم رسائل بصرية هادفة ونافعة.",
+    "work_p2": "في عالم رقمي مليء بالضوضاء، أعطي الأولوية للبساطة الهادفة مع التركيز على التيبوغرافيا المتناسقة والمساحات المتوازنة.",
+    "work_heading2": "الخدمات والقدرات الأساسية",
+    "work_service1": "<strong>الهوية البصرية:</strong> شعارات معبرة، ولوحات ألوان متناسقة مبنية على التوازن والوضوح.",
+    "work_service2": "<strong>تصميم التيبوغرافيا والتخطيط:</strong> تصاميم تحريرية متقنة تدمج الخطوط العربية واللاتينية باحترافية.",
+    "work_service3": "<strong>تصاميم وسائل التواصل:</strong> محتوى بصري راقٍ يحافظ على الهيبة والجمال.",
+    "work_service4": "<strong>تطوير المفاهيم البصرية:</strong> تحويل الأفكار المجردة إلى أصول بصرية وظيفية وخالدة.",
+    "work_title": "معرض المشاريع",
+    "showcase_intro": "برمجيات وأدوات وتطبيقات أندرويد وسكربتات إبداعية لأتمتة سير العمل. تصفح المشاريع جنباً إلى جنب أدناه.",
+    "showcase_tab_1": "1. مدقق اللغة البنغالية",
+    "showcase_tab_2": "2. تطبيق حفظ القرآن",
+    "showcase_tab_3": "3. PDFCreator.jsx",
+    "showcase_next_btn": "المشروع التالي: PDFCreator.jsx",
+    "showcase_prev_btn": "المشروع السابق",
+    "showcase_next_tools_btn": "التالي: أدوات قادمة",
+    "showcase_first_btn": "العودة للمشروع الأول",
+    "slide_badge_1": "المشروع 1 من 5",
+    "slide_badge_2": "المشروع 2 من 5",
+    "slide_badge_3": "المشروع 3 من 5",
+    "showcase_badge_pipeline": "قيد التطوير",
+    "showcase_badge_more": "أدوات مسار العمل",
+    "teaser_script1_title": "منسق كتب إن ديزاين",
+    "teaser_script1_desc": "أداة أتمتة لتنسيق الصفحات الداخلية للكتب، ومحاذاة الحواشي السفلية، وبناء القوالب الرئيسية للنشر المكتبي.",
+    "teaser_script2_title": "مصدّر الدفعات لفوتوشوب",
+    "teaser_script2_desc": "تصدير فوري متعدد الصيغ للأصول واللوحات الفنية مع تحويل ملفات الألوان وإضافة العلامات الذكية للنشر والطباعة.",
+    "teaser_note": "هل لديك مسار عمل تصميمي متكرر ترغب في أتمتته؟ لا تتردد في مراسلتي عبر صفحة التواصل.",
+    "bp_badge_app": "تطبيق سطح مكتب بالذكاء الاصطناعي",
+    "bp_badge_version": "الإصدار 1.7.0",
+    "bp_title": "مدقق اللغة البنغالية (Bangla Proofreader)",
+    "bp_subtitle": "أداة سطح مكتب بنظام ويندوز مدعومة بالذكاء الاصطناعي للتدقيق اللغوي البنغالي والتحويل التلقائي وحماية النصوص العربية",
+    "bp_btn_download": "تحميل البرنامج v1.7.0 (.exe)",
+    "bp_btn_github": "عرض الكود على GitHub",
+    "caption_side_by_side": "مقارنة جنباً إلى جنب: تظليل الفروق النصية بدقة مع تمرير متزامن",
+    "caption_inline_diff": "المقارنة المدمجة: إبراز الحذف والتصحيح بترميز لوني واضح",
+    "caption_changes_list": "قائمة التعديلات: جدول تفاعلي للتصحيحات المقترحة وإمكانية قبولها",
+    "caption_dark_mode": "الوضع الداكن: واجهة أنيقة ومريحة للعين أثناء العمل ليلاً",
+    "caption_settings": "نافذة الإعدادات: اختيار السمة ومفتاح Gemini واختصارات النظام",
+    "caption_api_guide": "دليل API المجاني: خطوات بسيطة للحصول على مفتاح Gemini مجاني تماماً",
+    "thumb_side_by_side": "جنباً إلى جنب",
+    "thumb_inline_diff": "مقارنة مدمجة",
+    "thumb_changes_list": "قائمة التعديلات",
+    "thumb_dark_mode": "الوضع الداكن",
+    "thumb_settings": "الإعدادات",
+    "thumb_api_guide": "دليل API",
+    "bp_feat1_title": "اختصار عام للنظام (Ctrl+Alt+B)",
+    "bp_feat1_desc": "حدد أي نص في Word أو Illustrator أو المتصفح وابدأ التدقيق فورياً عبر الاختصار.",
+    "bp_feat2_title": "تحويل تلقائي من بيجوي إلى يونيكود",
+    "bp_feat2_desc": "يحول نصوص خط بيجوي القديمة تلقائياً إلى يونيكود بمجرد اللصق مما يوفر الوقت.",
+    "bp_feat3_title": "حماية النصوص العربية والحركات",
+    "bp_feat3_desc": "يحافظ بدقة 100% على الآيات القرآنية والأحاديث والتشكيل داخل النصوص البنغالية.",
+    "bp_feat4_title": "معجم المواقع الجغرافية لبنغلاديش",
+    "bp_feat4_desc": "قاعدة بيانات معتمدة لأسماء المناطق والمحافظات لضمان صحة الإملاء الجغرافي.",
+    "bp_feat5_title": "تحديد وقبول الاقتراحات بحرية",
+    "bp_feat5_desc": "حرية كاملة لاختيار التصحيحات المرغوبة وقبولها أو تجاهلها عبر مربعات الاختيار بكل سهولة قبل التطبيق.",
+    "bp_feat6_title": "استبدال فوري في التطبيق النشط",
+    "bp_feat6_desc": "بنقرة واحدة يتم استبدال ولصق النص المصحح مباشرة داخل إليستريتور أو وورد أو أي محرر نصوص نشط.",
+    "tech_stack_label": "التقنيات المستخدمة:",
+    "pdfc_badge_type": "برمجية إليستريتور",
+    "pdfc_badge_protection": "بي دي إف محمي نقطياً",
+    "pdfc_badge_free": "تحميل مجاني",
+    "pdfc_title": "PDFCreator.jsx — أداة تصدير ملفات PDF الآمنة لبرنامج إليستريتور",
+    "pdfc_subtitle": "برمجية نصية لأدوبي إليستريتور لتصدير كتب وملفات .ai متعددة الصفحات كملف PDF عالي الدقة دون كشف أو فقدان ملفات الفيكتور الأصلية.",
+    "pdfc_usage_guide": "قائمة إليستريتور: <strong>File &gt; Scripts &gt; Other Script... &gt; PDFCreator.jsx</strong>",
+    "pdfc_btn_download": "تحميل PDFCreator.jsx",
+    "pdfc_feat1_title": "حماية ملفات الفيكتور الأصلية",
+    "pdfc_feat1_desc": "يحول التصاميم المتجهية إلى صفحات نقطية عالية الدقة، مما يتيح للعميل مراجعة العمل بدقة فائقة دون إمكانية سحب أو سرقة خطوط الفيكتور الأصلية.",
+    "pdfc_feat2_title": "دعم الكتب وتعدد ألواح الرسم (Artboards)",
+    "pdfc_feat2_desc": "يجمع كافة صفحات الكتب والكتالوجات المتعددة في ملف PDF موحد متعدد الصفحات بدقة وبنفس ترتيب الصفحات الأصلي.",
+    "pdfc_feat3_title": "أتمتة كاملة بنقرة واحدة",
+    "pdfc_feat3_desc": "بدون خطوات يدوية معقدة: بمجرد تشغيل البرمجية النصية من إليستريتور، تقوم تلقائياً بالتصدير، ضبط الأبعاد، وبناء ملف الـ PDF كاملاً.",
+    "pdfc_feat4_title": "محرك صامت في الخلفية",
+    "pdfc_feat4_desc": "محرك إنشاء ملفات PDF ثنائي يكتب الملف مباشرة على القرص دون فتح نوافذ جديدة في البرنامج ودون إبطاء سير العمل.",
+    "pdfc_feat5_title": "حفظ ذكي في نفس المسار",
+    "pdfc_feat5_desc": "يحفظ ملف الـ PDF الناتج تلقائياً في نفس مجلد ملف .ai الأصلي وبالاسم المطابق للوثيقة لتسهيل الوصول إليه فوراً.",
+    "pdfc_feat6_title": "تنظيف تلقائي للملفات المؤقتة",
+    "pdfc_feat6_desc": "يحذف فوراً كافة الملفات المؤقتة وذاكرة التخزين الوسيطة بعد الانتهاء، محافظاً على نظافة مساحة القرص لديك.",
+    "showcase_coming_soon_title": "المزيد من برمجيات أدوبي والأتمتة قريباً",
+    "showcase_coming_soon_desc": "يتم حالياً إعداد باقة مخصصة من برمجيات الأتمتة لبرامج فوتوشوب وإليستريتور وإن ديزاين لهذا المعرض.",
+    "about_title": "عنّي",
+    "about_p1": "السلام عليكم. أنا مصمم جرافيك، مطور شغوف بالتقنية وصانع لأدوات الأتمتة. لا أنظر إلى الإبداع كمجرد مهارة؛ بل أعتبره <em>أمانة</em> ترتبط بالإخلاص والنزاهة والغاية النافعة.",
+    "about_p2": "بدأت رحلتي من التصميم البصري — شغوفاً بالتيبوغرافيا الراقية، والمساحات المتوازنة، والجماليات النقية. لكن من خلال الممارسة العملية، أدركت أن مجرد صنع تصاميم جميلة لا يكفي؛ بل يجب أن يكون مسار العمل ذاته بسيطاً، منظماً وفعالاً.",
+    "about_p3": "ومن هذا المنطلق نما شغفي بالتقنية والبرمجة. أحب استكشاف التقنيات الجديدة، والتعمق في جوهر المشكلات لإيجاد حلول واقعية، والبحث المستمر عن طرق لتسهيل العمل اليومي. سواء كان ذلك عبر كتابة البرمجيات النصية، أو تبسيط تحويل الملفات، أو بناء برامج وأدوات أتمتة مخصصة — يبقى دافعي الأساسي واحداً: القضاء على الجهد غير المجدي لرفع قيمة وقت المبدعين وطاقتهم.",
+    "contact_title": "تواصل معي",
+    "label_name": "الاسم",
+    "label_email": "البريد الإلكتروني (اختياري)",
+    "label_message": "الرسالة",
+    "btn_send": "تواصل عبر واتساب",
+    "btn_reset": "إعادة تعيين",
+    "about_p4": "أؤمن بأن أكثر طرق التعلم فاعلية هي الممارسة والتطبيق المباشر. وحينما أتعلم شيئاً جديداً، أسعى فوراً لتوظيفه عملياً. يعلمني التصميم التفكير الجمالي، وتعلمني البرمجة التحليل المنطقي للمشكلات، وتعلمني الأتمتة إنجاز الأعمال بذكاء ومرونة أكبر.",
+    "about_p5": "بالنسبة لي، التقنية ليست مجرد رمز للحداثة؛ بل هي وسيلة لتيسير حياة الناس وعملهم. وسواء كان عملاً بصرياً متقناً، أو برمجية فعالة، أو أداة صغيرة توفر دقائق ثمينة — أبحث دوماً عن التناغم بين الفائدة العملية واللمسة الإبداعية.",
+    "about_p6": "غايتي ليست مجرد صناعة الأشياء، بل ابتكار ما ينفع الناس حقاً. حلول تبسط التعقيد، وتؤتمت الأعمال الروتينية، وتمنح الإنسان فرصة للتركيز على إبداعه الحقيقي.",
+    "about_p7": "ما زلت أتعلم، وأجرب، وأسعى دوماً لتطوير نفسي. لأنني أؤمن بأن القيمة الحقيقية للمهارة لا تكمن فيما نعرفه فقط — بل في مقدار النفع والخير الذي يمكن أن نقدمه بعلمنا.",
+    "showcase_tab_4": "4. خط ورنومالا ترايو",
+    "slide_badge_4": "المشروع 4 من 5",
+    "showcase_next_font_btn": "التالي: خط بورنومالا تريو",
+    "btf_badge_type": "خط مخصص متعدد اللغات",
+    "btf_badge_scripts": "عربي • بنغالي • إنجليزي",
+    "btf_badge_weights": "عادي وعريض",
+    "btf_title": "Bornomala Trio — خط موحد متعدد اللغات (عربي، بنغالي، إنجليزي)",
+    "btf_subtitle": "خط طباعي ثلاثي اللغات يدمج العربية والبنغالية والإنجليزية في خط أساس رأسي موحد وموزون — متوفر بوزنين: عادي (Regular) وعريض (Bold) للطباعة والنشر المكتبي والتصميم الرقمي.",
+    "btf_specimen1_label": "عينة الخط ١: استعراض تيبوغرافي للأوزان العادية والعريضة",
+    "btf_specimen2_label": "عينة الخط ٢: تكوين متكامل للنصوص العربية والبنغالية والإنجليزية",
+    "btf_credits_title": "امتنان وتقدير خاص",
+    "btf_credits_desc": "خالص التقدير والامتنان لمصممي خط <strong>بورنومالا (Bornomala)</strong> وخط <strong>تراديشونال أرابيك (Traditional Arabic)</strong>. تم ابتكار Bornomala Trio عبر دمج وموازنة هذين الخطين اليوميين الأساسيين مع الحروف اللاتينية بدقة، لتسهيل الطباعة والنشر متعدد اللغات دون أي تعارض في القياسات.",
+    "btf_btn_zip": "تحميل حزمة الخط كاملة (.zip)",
+    "btf_btn_regular": "الوزن العادي (.ttf)",
+    "btf_btn_bold": "الوزن العريض (.ttf)",
+    "btf_feat1_title": "تناغم ثلاث لغات في ملف واحد",
+    "btf_feat1_desc": "كتابة النصوص العربية والبنغالية والإنجليزية داخل نفس الفقرة بسلاسة دون الحاجة لتبديل الخط ودون أي تشوه بصري.",
+    "btf_feat2_title": "خط أساس وارتفاع متناسق تماماً",
+    "btf_feat2_desc": "ضبط دقيق للقياسات الرأسية يضمن عدم تداخل الحركات التشكيلية العربية مع علامات التشكيل البنغالية ودون أي قص للحروف.",
+    "btf_feat3_title": "وزنان متكاملان: عادي وعريض",
+    "btf_feat3_desc": "يتضمن الوزن العادي (400) لقراءة النصوص الممتدة، والوزن العريض (700) للعناوين والتركيز البصري القوي.",
+    "btf_feat4_title": "مثالي للنشر الإسلامي والأكاديمي",
+    "btf_feat4_desc": "مثالي لكتب ترجمات القرآن الكريم، ومجموعات الحديث النبوي، والمناهج التعليمية، والمنشورات ثنائية وثلاثية اللغة.",
+    "btf_feat5_title": "دعم كامل لكافة برامج التصميم",
+    "btf_feat5_desc": "توافق تام مع حزمة أدوبي (إليستريتور، إن ديزاين، فوتوشوب)، ووورد، وتطبيقات الهاتف وتنسيقات الويب الحديثة.",
+    "btf_feat6_title": "مجاني ومتاح للجميع",
+    "btf_feat6_desc": "متاح مجاناً لكافة الاستخدامات الشخصية والتجارية. متاح للتنزيل كملفات منفصلة أو كحزمة مضغوطة واحدة.",
+    "btf_live_preview_label": "معاينة حية للخط الموحد:",
+    "showcase_tab_5": "5. أدوات وسكربتات قادمة",
+    "slide_badge_5": "المشروع 5 من 5",
+    "showcase_next_hq_btn": "المشروع التالي: تطبيق حفظ القرآن",
+    "hq_badge_app": "تطبيق أندرويد",
+    "hq_badge_version": "الإصدار 1.0.0",
+    "hq_badge_offline": "بدون إنترنت 100%",
+    "hq_badge_adfree": "بدون إعلانات",
+    "hq_title": "حفظ القرآن (Hifzul Quran) — مصحف نوراني 15 سطراً ومتتبع الحفظ",
+    "hq_subtitle": "تطبيق أندرويد متكامل لحفاظ القرآن والقراء، خالٍ تماماً من الإعلانات ويعمل بدون إنترنت بمصحف نوراني 15 سطراً، مع مخطط ختمات وتنبيهات يومية ونسخ احتياطي سحابي في Google Drive.",
+    "hq_caption_quran": "مصحف نوراني تقليدي من 15 سطراً مع تظليل ثلاثي الأبعاد لتمييز الصفحة اليمنى عن اليسرى",
+    "hq_caption_home": "الشاشة الرئيسية: مواصلة القراءة من آخر صفحة والانتقال السريع للسور وقائمة الأجزاء",
+    "hq_caption_goal": "خطة الختمة: حساب تلقائي لصفحات القراءة اليومية لختم القرآن وتذكير المساء للحفاظ على الورد",
+    "hq_caption_stats": "التقدم والإحصائيات: شريط إنجاز من 610 صفحات ورسم بياني أسبوعي وإجمالي الختمات",
+    "hq_caption_settings": "النسخ الاحتياطي في Google Drive: حفظ واستعادة بيانات التلاوة في حسابك الشخصي بأمان تام",
+    "hq_caption_para": "محدد الأجزاء والصفحات: شبكة تفاعلية سريعة للانتقال الفوري لأي جزء ورقم صفحة داخلية",
+    "hq_thumb_quran": "مصحف نوراني",
+    "hq_thumb_home": "الرئيسية",
+    "hq_thumb_goal": "خطة الختمة",
+    "hq_thumb_stats": "الإحصائيات",
+    "hq_thumb_settings": "النسخ السحابي",
+    "hq_thumb_para": "محدد الأجزاء",
+    "hq_btn_download": "تحميل ملف APK (127 MB)",
+    "hq_btn_website": "زيارة موقع التطبيق",
+    "hq_btn_github": "عرض الكود على GitHub",
+    "hq_feat1_title": "مصحف نوراني 15 سطراً وتظليل ثلاثي الأبعاد",
+    "hq_feat1_desc": "صفحات المصحف النوراني 15 سطراً المألوفة لدى حفاظ شبه القارة مع تظليل واقعي للثنايا لمعرفة يمين الصفحة ويسارها.",
+    "hq_feat2_title": "خالٍ تماماً من الإعلانات 100%",
+    "hq_feat2_desc": "خالٍ تماماً من أي إعلانات تجارية أو نوافذ منبثقة لضمان الخشوع والتركيز الكامل أثناء التلاوة والذكر.",
+    "hq_feat3_title": "يعمل بالكامل بدون إنترنت",
+    "hq_feat3_desc": "جميع الصفحات والميزات مخزنة داخل الجهاز بعد التثبيت، مما يتيح القراءة في أي وقت دون الحاجة لبيانات الإنترنت.",
+    "hq_feat4_title": "نسخ احتياطي سحابي عبر Google Drive",
+    "hq_feat4_desc": "بدون خوادم وسيطة؛ احفظ واستعد إحصائيات التلاوة والختمات والعلامات مباشرة في حساب Google Drive الخاص بك.",
+    "hq_feat5_title": "مخطط الختمات وتنبيه الورد اليومي",
+    "hq_feat5_desc": "حدد موعد الختمة خلال شهر أو شهرين أو فترة مخصصة مع عداد تلقائي للصفحات وتذكير مسائي بعد المغرب للحفاظ على وردك.",
+    "hq_feat6_title": "بحث صوتي وتنقل فوري",
+    "hq_feat6_desc": "انطق اسم أي سورة أو آية للانتقال المباشر لصفحتها، مع محدد فوري للأجزاء الثلاثين وأرقام الصفحات."
+  }
 };
 
 				function switchLanguage(lang) {
@@ -2130,7 +2479,7 @@
 						<!-- Showcase Horizontal Slider Navigation Logic -->
 			<script>
 				let currentShowcaseSlide = 0;
-				const totalShowcaseSlides = 4;
+				const totalShowcaseSlides = 5;
 
 				function updateShowcaseSlider(index) {
 					if (index < 0) index = 0;
